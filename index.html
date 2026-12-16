@@ -4,359 +4,550 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5efe3">
-<title>Phật Pháp - Thiền Tâm</title>
-
+<meta name="theme-color" content="#f6f1e7">
+<meta name="description" content="Phật Pháp – Thiền Tâm: tìm hiểu giáo lý, kinh điển, thần chú và thực hành chánh niệm.">
+<title>Phật Pháp – Thiền Tâm</title>
 <style>
-:root {
- --bg:#f5efe3;
- --card:#fffaf1;
- --text:#40372d;
- --gold:#a77b36;
- --muted:#817666;
+:root{
+  --bg:#f6f1e7;
+  --paper:#fffdf8;
+  --ink:#302820;
+  --muted:#6e6255;
+  --red:#663b32;
+  --red2:#4c2924;
+  --gold:#a9854e;
+  --line:#e5dac8;
+  --soft:#f0e8d9;
+  --shadow:0 5px 20px rgba(58,42,25,.06);
 }
-body.dark {
- --bg:#171714;
- --card:#25241f;
- --text:#eee5d6;
- --gold:#d9b36b;
- --muted:#b5a994;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.8;
 }
-* {box-sizing:border-box}
-body {
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:-apple-system,BlinkMacSystemFont,sans-serif;
- transition:.2s;
+button,input{font:inherit}
+button{cursor:pointer}
+header{background:var(--paper)}
+.hero-image{
+  min-height:245px;position:relative;display:flex;
+  align-items:end;justify-content:center;text-align:center;
+  padding:30px 18px;
+  background:
+  linear-gradient(0deg,rgba(37,24,18,.76),rgba(37,24,18,.04)),
+  url("https://commons.wikimedia.org/wiki/Special:FilePath/A_Golden_Statue_of_the_Buddha%2C_seated_in_a_meditative_posture%2C_with_a_Dharmachakra%2C_sarnath.jpg");
+  background-position:center 43%;background-size:cover;
 }
-header {
- text-align:center;
- padding:30px 16px 22px;
- background:var(--card);
- border-bottom:1px solid #a77b362c;
+.hero-title{color:#fffdf4;text-shadow:0 2px 8px #20140f}
+.hero-title h1{
+  font-family:Georgia,serif;font-size:clamp(25px,6vw,36px);
+  letter-spacing:1px;margin:0 0 4px;
 }
-.lotus {font-size:45px}
-h1 {font-size:24px;color:var(--gold);margin:8px 0}
-header p {color:var(--muted)}
-nav {
- display:flex;
- overflow-x:auto;
- gap:8px;
- padding:12px;
- position:sticky;
- top:0;
- background:var(--bg);
- z-index:5;
+.hero-title p{margin:0;color:#f5e8d0;font-size:14px}
+nav{
+  display:flex;overflow-x:auto;position:sticky;top:0;z-index:10;
+  background:#fffdf8;border-bottom:1px solid var(--line);
+  box-shadow:0 3px 12px #33200b0a;
 }
-button {
- cursor:pointer;
- font-size:15px;
+nav button{
+  flex:0 0 auto;border:0;background:transparent;color:var(--red);
+  padding:13px 17px;font-size:14px;font-weight:650;
 }
-nav button {
- white-space:nowrap;
- border:1px solid #a77b3655;
- background:var(--card);
- color:var(--text);
- padding:10px 14px;
- border-radius:20px;
+nav button.active{border-bottom:3px solid var(--gold);color:var(--red2)}
+main{max-width:900px;margin:auto;padding:22px 15px 65px}
+.welcome{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:16px;padding:21px;margin-bottom:22px;
 }
-nav button.active {
- background:var(--gold);
- color:white;
+.eyebrow{color:var(--gold);font-size:12px;font-weight:750;letter-spacing:1.4px}
+h2,h3{font-family:Georgia,"Times New Roman",serif}
+h2{color:var(--red);font-size:25px;line-height:1.4;margin:5px 0 10px}
+h3{color:var(--red);font-size:19px;margin:0 0 7px}
+p{margin:7px 0}
+.muted{color:var(--muted)}
+.section{margin:28px 0}
+.section-heading{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:13px;padding-bottom:9px;
+  border-bottom:1px solid var(--line);
 }
-main {
- max-width:760px;
- margin:auto;
- padding:16px;
+.section-heading h2{font-size:22px;margin:0}
+.section-heading span{color:var(--gold);font-size:20px}
+.feature{
+  display:grid;grid-template-columns:1fr;gap:15px;
+  background:#eee5d5;border:1px solid #dfcfb5;
+  border-radius:16px;padding:20px;
 }
-section {display:none}
-section.active {display:block}
-.hero,.card {
- background:var(--card);
- border:1px solid #a77b3633;
- border-radius:16px;
- padding:20px;
- margin:12px 0;
+.feature .label{font-size:12px;color:#8b6c3d;font-weight:750;letter-spacing:1px}
+.feature h2{font-size:25px}
+.btn{
+  display:inline-block;border:0;border-radius:24px;
+  background:var(--red);color:white;padding:10px 18px;
+  font-size:14px;font-weight:650;margin-top:10px;
 }
-.hero {text-align:center;padding:30px 20px}
-h2,h3 {color:var(--gold)}
-.action {
- border:0;
- border-radius:10px;
- padding:11px 15px;
- background:var(--gold);
- color:white;
- margin:4px 3px;
+.btn.secondary{background:var(--soft);color:var(--red)}
+.grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
 }
-.secondary {
- background:transparent;
- color:var(--gold);
- border:1px solid var(--gold);
+.tile,.card{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;padding:16px;box-shadow:var(--shadow);
 }
-input {
- width:100%;
- padding:13px;
- border-radius:10px;
- border:1px solid #a77b3670;
- background:var(--card);
- color:var(--text);
- margin:8px 0;
- font-size:16px;
+.tile .symbol{font-size:25px;color:var(--gold);margin-bottom:4px}
+.tile h3{font-family:inherit;font-size:16px}
+.tile p,.card p{font-size:14px;color:var(--muted)}
+.card{margin:11px 0}
+.card-top{display:flex;gap:13px;align-items:flex-start}
+.card-icon{
+  flex:0 0 48px;height:48px;border-radius:12px;
+  display:grid;place-items:center;background:var(--soft);
+  color:var(--gold);font-size:23px;
 }
-.reader {
- line-height:2;
- font-size:18px;
- white-space:pre-line;
+.card-body{flex:1;min-width:0}
+.card h3{font-family:inherit;font-size:17px}
+.card .btn{margin-top:7px}
+.quote{
+  background:#eee5d5;border-left:4px solid var(--gold);
+  border-radius:10px;padding:18px;color:#584638;
+  font-family:Georgia,serif;font-size:18px;
 }
-footer {
- text-align:center;
- padding:28px 12px;
- color:var(--muted);
- font-size:13px;
+.search{
+  width:100%;padding:13px 16px;border:1px solid var(--line);
+  border-radius:25px;background:var(--paper);color:var(--ink);
 }
-.small {color:var(--muted);font-size:13px}
+.search::placeholder{color:#817567}
+.content-page{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:16px;padding:20px;
+}
+.back{
+  border:0;background:var(--soft);color:var(--red);
+  border-radius:22px;padding:9px 15px;margin-bottom:15px;
+  font-weight:650;
+}
+.article-title{font-size:28px;margin:7px 0}
+.article-subtitle{color:var(--muted);font-size:14px}
+.article-tools{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.article-tools button{
+  background:var(--soft);border:1px solid var(--line);
+  border-radius:20px;padding:7px 12px;color:var(--red);
+}
+.article-section{margin:25px 0}
+.article-section h3{
+  border-bottom:1px solid var(--line);
+  padding-bottom:8px;margin-bottom:12px;
+}
+.scripture{
+  background:#f5efe4;border-left:4px solid var(--gold);
+  border-radius:9px;padding:17px;
+  white-space:pre-line;overflow-wrap:anywhere;
+  line-height:2.05;font-family:Georgia,serif;font-size:17px;
+}
+.contents-list{
+  background:#f8f4ec;border:1px solid var(--line);
+  border-radius:10px;padding:14px 17px;
+}
+.contents-list a{display:block;color:var(--red);text-decoration:none;padding:3px 0}
+.note{font-size:13px;color:var(--muted);background:#f8f4ec;padding:12px;border-radius:9px}
+.empty{padding:18px;text-align:center;color:var(--muted)}
+footer{
+  background:#eee5d5;text-align:center;padding:25px 15px;
+  color:#665647;border-top:1px solid var(--line);font-size:13px;
+}
+@media(min-width:650px){
+  .hero-image{min-height:340px}
+  main{padding-top:30px}
+  .feature{grid-template-columns:1.4fr 1fr;align-items:center}
+  .content-page{padding:30px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:370px){
+  .grid{grid-template-columns:1fr}
+  main{padding-left:12px;padding-right:12px}
+}
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="lotus">🪷</div>
- <h1>PHẬT PHÁP – THIỀN TÂM</h1>
- <p>Tu tâm dưỡng tính · Tìm về an nhiên</p>
+  <div class="hero-image">
+    <div class="hero-title">
+      <h1>PHẬT PHÁP – THIỀN TÂM</h1>
+      <p>Tĩnh tâm · Trí tuệ · Từ bi</p>
+    </div>
+  </div>
 </header>
 
-<nav>
- <button class="active" onclick="showPage('home',this)">Trang chủ</button>
- <button onclick="showPage('sutras',this)">Kinh điển</button>
- <button onclick="showPage('learn',this)">Học Phật</button>
- <button onclick="showPage('audio',this)">Nghe kinh</button>
- <button onclick="showPage('saved',this)">Yêu thích</button>
- <button onclick="toggleDark()">🌙</button>
+<nav id="navigation">
+  <button class="active" onclick="home()">Trang chủ</button>
+  <button onclick="category('phat')">Phật học</button>
+  <button onclick="category('kinh')">Kinh & Chú</button>
+  <button onclick="category('dao')">Đạo học</button>
+  <button onclick="category('thuchanh')">Thực hành</button>
 </nav>
 
-<main>
-
-<section id="home" class="active">
- <div class="hero">
-  <h2>🌸 Một niệm thiện lành</h2>
-  <p>Giữ tâm thanh tịnh, sống đời tỉnh thức.</p>
-  <p>Học hiểu để thực hành, thực hành để chuyển hóa.</p>
-  <button class="action" onclick="showPage('sutras')">Khám phá kinh điển</button>
- </div>
-
- <div class="card">
-  <h3>🪷 Lời nhắc hôm nay</h3>
-  <p>Đừng để tâm bị cuốn theo những điều chưa đến, cũng đừng mãi vướng mắc những điều đã qua.</p>
- </div>
-
- <div class="card">
-  <h3>📖 Con đường tu tập</h3>
-  <p>Văn – Tư – Tu: lắng nghe giáo pháp, suy ngẫm nghĩa lý và đem điều hiểu được vào cuộc sống.</p>
- </div>
-</section>
-
-<section id="sutras">
- <h2>📚 Thư viện kinh điển</h2>
- <input id="search" placeholder="Tìm kiếm kinh..." oninput="renderSutras()">
- <div id="sutraList"></div>
-</section>
-
-<section id="reader">
- <button class="action secondary" onclick="showPage('sutras')">← Quay lại</button>
- <h2 id="readerTitle"></h2>
- <div class="card">
-  <div class="reader" id="readerText"></div>
- </div>
- <button class="action" onclick="changeFont(1)">A+</button>
- <button class="action secondary" onclick="changeFont(-1)">A-</button>
- <button class="action secondary" id="favoriteBtn" onclick="toggleFavorite()">♡ Lưu yêu thích</button>
- <p class="small">Nội dung giới thiệu và tóm lược tham khảo, không thay thế bản kinh dịch đầy đủ.</p>
-</section>
-
-<section id="learn">
- <h2>🌿 Học Phật</h2>
- <div class="card">
-  <h3>Nhân quả</h3>
-  <p>Mỗi hành động, lời nói và ý nghĩ đều có thể tạo nên những hệ quả. Hãy tập gieo nhân lành bằng lòng từ bi và sự tỉnh thức.</p>
- </div>
- <div class="card">
-  <h3>Từ bi</h3>
-  <p>Biết cảm thông, không cố ý làm tổn thương người khác và học cách đối xử tử tế với mọi chúng sinh.</p>
- </div>
- <div class="card">
-  <h3>Chánh niệm</h3>
-  <p>Nhận biết rõ những gì đang diễn ra trong thân và tâm, không vội vàng phản ứng theo cảm xúc.</p>
- </div>
- <div class="card">
-  <h3>Văn – Tư – Tu</h3>
-  <p>Học hỏi, suy xét và thực hành. Không chỉ hiểu bằng lời nói mà còn chuyển hóa bằng hành động.</p>
- </div>
-</section>
-
-<section id="audio">
- <h2>🎵 Không gian nghe kinh</h2>
- <div class="card">
-  <p>Chọn file âm thanh có sẵn trên iPhone để nghe kinh hoặc nhạc thiền.</p>
-  <input type="file" id="audioFile" accept="audio/*">
-  <audio id="player" controls style="width:100%;margin-top:12px"></audio>
-  <p class="small">Âm thanh được phát trực tiếp từ thiết bị, không tải lên website.</p>
- </div>
-</section>
-
-<section id="saved">
- <h2>♡ Kinh yêu thích</h2>
- <div id="savedList"></div>
-</section>
-
-</main>
+<main id="app"></main>
 
 <footer>
- 🪷 PHẬT PHÁP – THIỀN TÂM<br>
- Nguyện đem điều lành hướng đến muôn loài.
+  <div style="font-family:Georgia,serif;font-size:17px;color:#663b32">
+    Nam Mô Bổn Sư Thích Ca Mâu Ni Phật
+  </div>
+  <p>Phật Pháp – Thiền Tâm</p>
+  <p>Nơi tìm hiểu giáo pháp và nuôi dưỡng sự tỉnh thức.</p>
 </footer>
 
 <script>
-const sutras = [
- {
-  id:1,
-  name:"Bát Nhã Tâm Kinh",
-  intro:"Giới thiệu trí tuệ Bát Nhã và tinh thần quán chiếu tính Không.",
-  text:"Bát Nhã Tâm Kinh là một bản kinh quan trọng trong Phật giáo Đại thừa.\n\nKinh hướng người học quán chiếu năm uẩn, nhận ra tính duyên sinh và không chấp trước vào hình tướng.\n\nHọc kinh cần đi cùng suy ngẫm và thực hành."
- },
- {
-  id:2,
-  name:"Kinh Kim Cang",
-  intro:"Tìm hiểu tinh thần vô trụ và không chấp trước.",
-  text:"Kinh Kim Cang nhấn mạnh trí tuệ và sự không chấp trước.\n\nNgười tu học được khuyến khích không bám víu vào tướng, không cố định tâm vào những khái niệm và hình thức.\n\nĐiều quan trọng là hiểu nghĩa lý và vận dụng trong đời sống."
- },
- {
-  id:3,
-  name:"Kinh A Di Đà",
-  intro:"Giới thiệu pháp môn Tịnh Độ.",
-  text:"Kinh A Di Đà trình bày cảnh giới Cực Lạc và công hạnh của Đức Phật A Di Đà.\n\nKinh gợi mở niềm tin, sự phát nguyện và thực hành niệm Phật.\n\nNgười học nên tìm đọc bản dịch đầy đủ và có nguồn xuất bản rõ ràng."
- },
- {
-  id:4,
-  name:"Kinh Pháp Hoa",
-  intro:"Tìm hiểu tinh thần Nhất thừa và lòng từ bi.",
-  text:"Kinh Pháp Hoa là một bộ kinh lớn của Phật giáo Đại thừa.\n\nKinh trình bày nhiều phương tiện giáo hóa và nhấn mạnh con đường hướng đến giác ngộ.\n\nViệc học kinh cần kiên nhẫn, tìm hiểu từng phẩm và đối chiếu bản dịch đáng tin cậy."
- }
+const app=document.getElementById("app");
+
+const pages={
+prajna:{
+title:"Bát Nhã Tâm Kinh",
+subtitle:"Ma-ha Bát-nhã Ba-la-mật-đa Tâm Kinh",
+kind:"Kinh",
+intro:"Bát Nhã Tâm Kinh là một bản kinh ngắn thuộc hệ thống kinh điển Bát Nhã. Nội dung tập trung vào trí tuệ thấy rõ tính Không của năm uẩn và các pháp, giúp người học giảm chấp trước và nhận diện bản chất duyên sinh của đời sống.",
+original:`MA-HA BÁT-NHÃ BA-LA-MẬT-ĐA TÂM KINH
+
+Quán Tự Tại Bồ Tát hành thâm Bát Nhã Ba La Mật Đa thời, chiếu kiến ngũ uẩn giai không, độ nhất thiết khổ ách.
+
+Xá Lợi Tử! Sắc bất dị không, không bất dị sắc; sắc tức thị không, không tức thị sắc. Thọ, tưởng, hành, thức diệc phục như thị.
+
+Xá Lợi Tử! Thị chư pháp không tướng: bất sinh, bất diệt; bất cấu, bất tịnh; bất tăng, bất giảm.
+
+Thị cố không trung vô sắc, vô thọ, tưởng, hành, thức; vô nhãn, nhĩ, tỷ, thiệt, thân, ý; vô sắc, thanh, hương, vị, xúc, pháp; vô nhãn giới, nãi chí vô ý thức giới.
+
+Vô vô minh, diệc vô vô minh tận; nãi chí vô lão tử, diệc vô lão tử tận.
+
+Vô khổ, tập, diệt, đạo; vô trí diệc vô đắc.
+
+Dĩ vô sở đắc cố, Bồ Đề Tát Đỏa y Bát Nhã Ba La Mật Đa cố, tâm vô quái ngại; vô quái ngại cố, vô hữu khủng bố, viễn ly điên đảo mộng tưởng, cứu cánh Niết Bàn.
+
+Tam thế chư Phật y Bát Nhã Ba La Mật Đa cố, đắc A Nậu Đa La Tam Miệu Tam Bồ Đề.
+
+Cố tri Bát Nhã Ba La Mật Đa, thị đại thần chú, thị đại minh chú, thị vô thượng chú, thị vô đẳng đẳng chú, năng trừ nhất thiết khổ, chân thật bất hư.
+
+Cố thuyết Bát Nhã Ba La Mật Đa chú, tức thuyết chú viết:
+
+Yết Đế Yết Đế, Ba La Yết Đế, Ba La Tăng Yết Đế, Bồ Đề Tát Bà Ha.`,
+translation:"Quán Tự Tại Bồ Tát khi thực hành sâu sắc trí tuệ Bát Nhã Ba La Mật Đa, soi thấy năm uẩn đều không có tự tính độc lập, nhờ đó vượt qua khổ ách.\n\nSắc không khác với Không, Không không khác với sắc; sắc chính là Không, Không chính là sắc. Thọ, tưởng, hành, thức cũng đều như vậy.\n\nCác pháp không có bản chất cố định: không sinh, không diệt, không nhơ, không sạch, không thêm, không bớt.\n\nDo không chấp thủ, tâm không bị chướng ngại, không sợ hãi, xa lìa điên đảo mộng tưởng và hướng đến Niết Bàn.\n\nĐây là phần diễn nghĩa khái quát; cách dịch đầy đủ có thể khác nhau giữa các dịch giả.",
+explain:"Năm uẩn là sắc, thọ, tưởng, hành và thức. Tính Không không có nghĩa là mọi thứ hoàn toàn không tồn tại. Tính Không chỉ ra rằng mọi sự vật đều do nhiều điều kiện nương nhau mà hình thành, không có một bản chất độc lập, bất biến.\n\nKhi hiểu duyên sinh, ta bớt xem cảm xúc, suy nghĩ, tài sản hay danh vọng là thứ cố định để bám víu. Đây là một cách tiếp cận giúp giảm chấp thủ và khổ đau.",
+practice:"Đọc kinh với tâm bình tĩnh, không vội vàng. Sau khi đọc, chọn một tình huống trong đời sống để quán chiếu: cảm xúc này do những điều kiện nào sinh ra? Nó có tồn tại mãi không? Hãy quan sát mà không vội phán xét.",
+source:"Bản phiên âm Hán Việt thông dụng của bản kinh ngắn thuộc hệ Bát Nhã. Khi sử dụng trong nghi thức tại chùa, nên đối chiếu ấn bản của truyền thống mình theo."
+},
+prajnaMantra:{
+title:"Chú Bát Nhã",
+subtitle:"Prajñāpāramitā Mantra",
+kind:"Thần chú",
+intro:"Chú Bát Nhã là chân ngôn ở phần cuối Bát Nhã Tâm Kinh. Trang này tách riêng bài chú để người đọc có thể tìm hiểu, ghi nhớ và trì tụng độc lập với toàn văn kinh.",
+original:`Nguyên văn Sanskrit:
+
+Gate Gate Pāragate Pārasaṃgate Bodhi Svāhā
+
+Phiên âm Hán Việt:
+
+Yết Đế Yết Đế
+Ba La Yết Đế
+Ba La Tăng Yết Đế
+Bồ Đề Tát Bà Ha
+
+Phiên âm gần âm Sanskrit:
+
+Ga-tê Ga-tê
+Pa-ra-ga-tê
+Pa-ra-sam-ga-tê
+Bô-đhi Sva-ha`,
+translation:"Có thể diễn nghĩa khái quát: Đi qua, đi qua; đi đến bờ bên kia; hoàn toàn vượt qua bờ bên kia; giác ngộ, thành tựu. Đây là diễn nghĩa theo tinh thần của chân ngôn, không phải bản dịch từng âm tiết tuyệt đối.",
+explain:"Gate gợi nghĩa đi hoặc vượt qua; pāragate chỉ sự đi đến bờ bên kia; pārasamgate nhấn mạnh sự vượt qua trọn vẹn; bodhi là giác ngộ; svāhā là lời kết nguyện thành tựu. Cách phiên âm và giải thích có thể khác nhau giữa các truyền thống.",
+practice:"Có thể trì tụng chậm rãi, chú tâm vào âm thanh và ý nghĩa vượt qua mê lầm. Không cần ép bản thân tụng nhanh hoặc chạy theo số lượng. Điều quan trọng là nuôi dưỡng sự tỉnh thức và trí tuệ."
+},
+daiBi:{
+title:"Chú Đại Bi",
+subtitle:"Thiên Thủ Thiên Nhãn Quán Thế Âm Bồ Tát Đại Bi Tâm Đà La Ni",
+kind:"Thần chú",
+intro:"Chú Đại Bi gắn với hạnh nguyện từ bi của Bồ Tát Quán Thế Âm. Bản tụng Hán Việt phổ biến trong nhiều chùa Việt Nam được truyền theo bản Hán dịch của ngài Già Phạm Đạt Ma. Các ấn bản có thể khác nhau về phiên âm và phân câu.",
+original:`TOÀN VĂN CHÚ ĐẠI BI – BẢN TỤNG HÁN VIỆT THÔNG DỤNG
+
+1. Nam mô hắc ra đát na đa ra dạ da.
+2. Nam mô a rị da, bà lô yết đế thước bát ra da.
+3. Bồ đề tát đỏa bà da, ma ha tát đỏa bà da.
+4. Ma ha ca lô ni ca da.
+5. Án.
+6. Tát bàn ra phạt duệ, số đát na đát tỏa.
+7. Nam mô tất kiết lật đỏa y mông a rị da.
+8. Bà lô kiết đế thất Phật ra lăng đà bà.
+9. Nam mô na ra cẩn trì.
+10. Hê rị ma ha bàn đa sa mế.
+11. Tát bà a tha đậu du bằng.
+12. A thệ dựng.
+13. Tát bà tát đa na ma bà tát đa na ma bà già.
+14. Ma phạt đạt đậu.
+15. Đát điệt tha.
+16. Án a bà lô hê.
+17. Lô ca đế.
+18. Ca ra đế.
+19. Di hê rị.
+20. Ma ha bồ đề tát đỏa.
+21. Tát bà tát bà.
+22. Ma ra ma ra.
+23. Ma hê ma hê rị đà dựng.
+24. Cu lô cu lô yết mông.
+25. Độ lô độ lô phạt xà da đế.
+26. Ma ha phạt xà da đế.
+27. Đà ra đà ra.
+28. Địa rị ni.
+29. Thất Phật ra da.
+30. Giá ra giá ra.
+31. Mạ mạ phạt ma ra.
+32. Mục đế lệ.
+33. Y hê y hê.
+34. Thất na thất na.
+35. A ra sâm Phật ra xá lợi.
+36. Phạt sa phạt sâm.
+37. Phật ra xá da.
+38. Hô lô hô lô ma ra.
+39. Hô lô hô lô hê rị.
+40. Ta ra ta ra.
+41. Tất rị tất rị.
+42. Tô rô tô rô.
+43. Bồ đề dạ bồ đề dạ.
+44. Bồ đà dạ bồ đà dạ.
+45. Di đế rị dạ.
+46. Na ra cẩn trì.
+47. Địa rị sắc ni na.
+48. Ba dạ ma na.
+49. Ta bà ha.
+50. Tất đà dạ.
+51. Ta bà ha.
+52. Ma ha tất đà dạ.
+53. Ta bà ha.
+54. Tất đà du nghệ.
+55. Thất bàn ra dạ.
+56. Ta bà ha.
+57. Na ra cẩn trì.
+58. Ta bà ha.
+59. Ma ra na ra.
+60. Ta bà ha.
+61. Tất ra tăng a mục khê da.
+62. Ta bà ha.
+63. Ta bà ma ha a tất đà dạ.
+64. Ta bà ha.
+65. Giả kiết ra a tất đà dạ.
+66. Ta bà ha.
+67. Ba đà ma yết tất đà dạ.
+68. Ta bà ha.
+69. Na ra cẩn trì bàn dà ra dạ.
+70. Ta bà ha.
+71. Ma bà lợi thắng yết ra dạ.
+72. Ta bà ha.
+73. Nam mô hắc ra đát na đa ra dạ da.
+74. Nam mô a rị da.
+75. Bà lô kiết đế.
+76. Thước bàn ra dạ.
+77. Ta bà ha.
+78. Án tất điện đô.
+79. Mạn đà ra.
+80. Bạt đà dạ.
+81. Ta bà ha.`,
+translation:"Chú Đại Bi là Đà La Ni, phần lớn âm tiết được phiên âm qua nhiều tầng ngôn ngữ và truyền thống. Vì vậy không nên tùy tiện gán nghĩa tiếng Việt riêng cho từng âm tiết. Nên tham khảo bản giải nghĩa của một truyền thống hoặc dịch giả có nguồn rõ ràng.",
+explain:"Tên gọi Đại Bi nhấn mạnh tâm từ bi rộng lớn. Tinh thần thực hành không chỉ nằm ở việc đọc âm chú mà còn ở việc giảm sân hận, tránh làm tổn hại, biết lắng nghe và giúp đỡ chúng sinh trong khả năng của mình.",
+practice:"Trước khi trì tụng, ngồi ngay ngắn và điều hòa hơi thở. Đọc chậm rãi, giữ tâm cung kính. Sau thời tụng, có thể hồi hướng điều lành đến mọi người và chúng sinh.",
+source:"Bản phiên âm Hán Việt thông dụng được trình bày theo cách phân câu thường gặp. Số câu và cách đọc có thể khác nhau giữa các bản nghi thức; cần đối chiếu bản tụng của chùa hoặc truyền thống đang theo."
+},
+six:{
+title:"Lục Tự Đại Minh Chú",
+subtitle:"Om Mani Padme Hum",
+kind:"Thần chú",
+intro:"Lục Tự Đại Minh Chú là chân ngôn sáu âm tiết gắn liền với Bồ Tát Quán Thế Âm trong truyền thống Phật giáo Tây Tạng.",
+original:`OM MANI PADME HUM
+
+Phiên âm thường đọc:
+
+Án Ma Ni Bát Mê Hồng
+
+Sáu âm tiết:
+
+OM
+MA
+NI
+PAD
+ME
+HUM`,
+translation:"Chân ngôn thường được diễn giải gắn với viên ngọc và hoa sen, biểu trưng cho tâm giác ngộ và lòng từ bi. Ý nghĩa không chỉ nằm ở phép dịch từng từ mà còn ở truyền thống tu tập.",
+explain:"Sáu âm tiết thường được liên hệ với sự chuyển hóa phiền não và nuôi dưỡng phẩm chất thanh tịnh. Các truyền thống có những cách giải thích chi tiết khác nhau.",
+practice:"Trì tụng chậm rãi, kết hợp quán niệm lòng từ bi. Khi đọc, giữ tâm chân thành và thể hiện lòng thương qua hành động trong đời sống."
+}
+};
+
+const teachings=[
+["Tứ Diệu Đế","Khổ · Tập · Diệt · Đạo","Bốn sự thật về khổ đau, nguyên nhân của khổ, khả năng chấm dứt khổ và con đường thực hành."],
+["Bát Chánh Đạo","Con đường tám ngành","Chánh kiến, chánh tư duy, chánh ngữ, chánh nghiệp, chánh mạng, chánh tinh tấn, chánh niệm và chánh định."],
+["Duyên khởi","Các pháp nương nhau mà sinh","Mọi hiện tượng đều hình thành do nhiều điều kiện kết hợp, không tồn tại độc lập."],
+["Vô thường","Nhận diện sự đổi thay","Mọi pháp hữu vi đều biến đổi. Thấy rõ vô thường giúp ta bớt cố chấp."],
+["Vô ngã","Không có cái tôi cố định","Năm uẩn luôn biến đổi và nương nhau, không phải một bản ngã độc lập, bất biến."],
+["Ngũ giới","Năm nguyên tắc đạo đức","Không sát sinh, không trộm cắp, không tà hạnh, không nói dối và không sử dụng chất gây say nghiện làm mất chánh niệm."],
+["Lục Độ Ba La Mật","Sáu hạnh thực hành","Bố thí, trì giới, nhẫn nhục, tinh tấn, thiền định và trí tuệ."]
 ];
 
-let current = null;
-let fontSize = 18;
-let favorites = [];
-
-try {
- favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
- if (!Array.isArray(favorites)) favorites = [];
-} catch(e) {
- favorites = [];
-}
-
-function showPage(id,btn) {
- document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
+function setActive(name){
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(btn) btn.classList.add("active");
- if(id==="saved") renderSaved();
+ const btn=[...document.querySelectorAll("nav button")].find(b=>b.textContent.trim()===name);
+ if(btn)btn.classList.add("active");
+}
+function home(){
+ setActive("Trang chủ");
+ app.innerHTML=`
+ <section class="welcome">
+  <div class="eyebrow">CHÀO MỪNG BẠN ĐẾN VỚI THƯ VIỆN</div>
+  <h2>Trở về với sự tỉnh thức</h2>
+  <p class="muted">Phật Pháp – Thiền Tâm là nơi tìm hiểu giáo lý, kinh điển và phương pháp thực hành. Mỗi nội dung được trình bày rõ ràng để người đọc có thể học hỏi, suy ngẫm và ứng dụng vào đời sống.</p>
+ </section>
+ <input class="search" id="searchBox" placeholder="Tìm kinh, chú hoặc giáo lý..." oninput="searchSite(this.value)">
+ <div id="searchResults"></div>
+
+ <section class="section feature">
+  <div>
+   <div class="label">KINH ĐIỂN NỔI BẬT</div>
+   <h2>Bát Nhã Tâm Kinh</h2>
+   <p>Khám phá trí tuệ Bát Nhã, giáo lý tính Không và con đường nhìn sâu vào bản chất duyên sinh của các pháp.</p>
+   <button class="btn" onclick="openPage('prajna')">Đọc toàn văn kinh</button>
+  </div>
+  <div class="quote">“Sắc bất dị không, không bất dị sắc.”</div>
+ </section>
+
+ <section class="section">
+  <div class="section-heading"><span>☸</span><h2>Khám phá giáo pháp</h2></div>
+  <p class="muted">Những nền tảng quan trọng giúp người học hiểu giáo lý và định hướng con đường tu tập.</p>
+  <div class="grid">
+   ${[
+    ["☸","Giáo lý căn bản","Tứ Diệu Đế, Bát Chánh Đạo, duyên khởi.","phat"],
+    ["📖","Kinh điển","Tìm hiểu các bài kinh và lời dạy.","kinh"],
+    ["ॐ","Chú & Thần chú","Các bài chú được trình bày riêng biệt.","kinh"],
+    ["♧","Thiền tập","Hơi thở, chánh niệm và tỉnh thức.","thuchanh"],
+    ["☯","Đạo học","Đạo, Đức, Vô vi và thuận tự nhiên.","dao"],
+    ["♡","Đời sống tỉnh thức","Từ bi, nhân quả, hiếu đạo và buông xả.","thuchanh"]
+   ].map(x=>`<div class="tile"><div class="symbol">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><button class="btn secondary" onclick="category('${x[3]}')">Khám phá</button></div>`).join("")}
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="section-heading"><span>✿</span><h2>Giáo lý nên tìm hiểu</h2></div>
+  ${teachings.slice(0,3).map(t=>`
+   <div class="card"><h3>${t[0]}</h3><p><strong>${t[1]}</strong></p><p>${t[2]}</p></div>
+  `).join("")}
+  <button class="btn secondary" onclick="category('phat')">Xem toàn bộ giáo lý</button>
+ </section>
+
+ <section class="section">
+  <div class="section-heading"><span>📿</span><h2>Kinh & Chú</h2></div>
+  ${Object.keys(pages).map(id=>`
+   <div class="card"><div class="card-top">
+    <div class="card-icon">✿</div>
+    <div class="card-body"><h3>${pages[id].title}</h3>
+    <p>${pages[id].subtitle}</p>
+    <button class="btn secondary" onclick="openPage('${id}')">Mở trang đọc</button></div>
+   </div></div>
+  `).join("")}
+ </section>
+
+ <section class="section quote">
+  Từ bi giúp tâm rộng mở. Trí tuệ giúp ta thấy rõ. Thực hành chân chính là đem hiểu biết ấy vào từng việc nhỏ trong đời sống.
+ </section>`;
+}
+function category(type){
+ if(type==="kinh"){
+  setActive("Kinh & Chú");
+  app.innerHTML=`<button class="back" onclick="home()">← Trang chủ</button>
+   <div class="eyebrow">THƯ VIỆN KINH ĐIỂN</div><h2>Kinh & Chú</h2>
+   <p class="muted">Mỗi bài kinh và mỗi bài chú có một trang riêng, không gộp chung.</p>
+   ${Object.keys(pages).map(id=>`
+    <div class="card"><div class="card-top"><div class="card-icon">📖</div>
+     <div class="card-body"><div class="eyebrow">${pages[id].kind}</div>
+      <h3>${pages[id].title}</h3><p>${pages[id].subtitle}</p>
+      <button class="btn" onclick="openPage('${id}')">Đọc nội dung →</button>
+     </div></div></div>`).join("")}
+   <div class="note">Thư viện sẽ tiếp tục được bổ sung. Các bài chưa có toàn văn xác thực sẽ không được trình bày như thể đã hoàn chỉnh.</div>`;
+ }else if(type==="phat"){
+  setActive("Phật học");
+  app.innerHTML=`<button class="back" onclick="home()">← Trang chủ</button>
+   <div class="eyebrow">HỌC HIỂU GIÁO PHÁP</div><h2>Phật học căn bản</h2>
+   <p class="muted">Tìm hiểu những giáo lý nền tảng và cách ứng dụng vào đời sống hằng ngày.</p>
+   ${teachings.map(t=>`<div class="card"><h3>${t[0]}</h3><p><strong>${t[1]}</strong></p><p>${t[2]}</p></div>`).join("")}
+   <div class="quote">Học giáo pháp không chỉ để ghi nhớ lời dạy, mà còn để quan sát, suy xét và thực hành.</div>`;
+ }else if(type==="dao"){
+  setActive("Đạo học");
+  app.innerHTML=`<button class="back" onclick="home()">← Trang chủ</button>
+   <div class="eyebrow">TÌM HIỂU ĐẠO HỌC</div><h2>Đạo học</h2>
+   <div class="card"><h3>Đạo là gì?</h3><p>Đạo có thể hiểu là nguyên lý và con đường vận hành tự nhiên của vạn vật. Trong Đạo Đức Kinh, Đạo không dễ được nắm bắt bằng một định nghĩa cố định.</p></div>
+   <div class="card"><h3>Đức</h3><p>Đức là cách biểu hiện của sự phù hợp với Đạo trong đời sống: chân thành, khiêm nhường, không cưỡng cầu và biết giữ sự hài hòa.</p></div>
+   <div class="card"><h3>Vô vi</h3><p>Vô vi không phải là không làm gì. Đó là hành động không gượng ép, không can thiệp trái lẽ tự nhiên và không chạy theo ham muốn vô độ.</p></div>
+   <div class="card"><h3>Khiêm nhu</h3><p>Nước mềm mại nhưng có sức nuôi dưỡng muôn vật. Tinh thần khiêm nhu nhắc con người không tự cao và không tranh hơn thua.</p></div>
+   <div class="card"><h3>Đạo Đức Kinh</h3><p>Tác phẩm kinh điển gắn với Lão Tử, bàn về Đạo, Đức, vô vi và nghệ thuật sống thuận tự nhiên.</p></div>`;
+ }else{
+  setActive("Thực hành");
+  app.innerHTML=`<button class="back" onclick="home()">← Trang chủ</button>
+   <div class="eyebrow">ĐƯA GIÁO PHÁP VÀO ĐỜI SỐNG</div><h2>Thực hành tỉnh thức</h2>
+   <div class="card"><h3>Thiền hơi thở</h3><p>Chọn tư thế ngồi vững vàng, thả lỏng thân thể. Nhận biết hơi thở vào và hơi thở ra tự nhiên. Khi tâm đi xa, nhẹ nhàng đưa sự chú ý trở về hơi thở.</p></div>
+   <div class="card"><h3>Chánh niệm trong đời sống</h3><p>Khi ăn, biết mình đang ăn. Khi đi, biết mình đang đi. Khi nói, nhận biết lời nói có chân thật, cần thiết và gây tổn thương hay không.</p></div>
+   <div class="card"><h3>Nuôi dưỡng tâm từ</h3><p>Thực tập mong muốn mình và người khác được an lành. Tâm từ cần đi cùng sự sáng suốt và hành động không gây hại.</p></div>
+   <div class="card"><h3>Quán chiếu vô thường</h3><p>Quan sát sự thay đổi của thân thể, cảm xúc và hoàn cảnh. Nhận ra sự đổi thay để bớt cố chấp, không phải để bi quan.</p></div>
+   <div class="card"><h3>Hồi hướng</h3><p>Sau khi làm việc thiện hoặc thực hành tu tập, khởi tâm mong điều lành ấy góp phần đem lại an vui cho mọi người và chúng sinh.</p></div>`;
+ }
+}
+function openPage(id){
+ const p=pages[id];
+ if(!p)return;
+ setActive("Kinh & Chú");
+ app.innerHTML=`
+ <button class="back" onclick="category('kinh')">← Trở về Kinh & Chú</button>
+ <article class="content-page" id="article">
+  <div class="eyebrow">${p.kind} · PHẬT PHÁP – THIỀN TÂM</div>
+  <h2 class="article-title">${p.title}</h2>
+  <div class="article-subtitle">${p.subtitle}</div>
+  <div class="article-tools">
+   <button onclick="changeFont(1)">A+ Tăng chữ</button>
+   <button onclick="changeFont(-1)">A− Giảm chữ</button>
+   <button onclick="window.print()">In bài</button>
+  </div>
+  <div class="contents-list">
+   <strong>Mục lục bài đọc</strong>
+   <a href="#intro">1. Giới thiệu</a>
+   <a href="#original">2. Toàn văn / nguyên văn</a>
+   <a href="#translation">3. Dịch nghĩa</a>
+   <a href="#explain">4. Chú giải</a>
+   <a href="#practice">5. Hướng dẫn thực hành</a>
+  </div>
+  <section class="article-section" id="intro"><h3>1. Giới thiệu</h3><p>${p.intro}</p></section>
+  <section class="article-section" id="original"><h3>2. Toàn văn / nguyên văn</h3><div class="scripture">${p.original}</div></section>
+  <section class="article-section" id="translation"><h3>3. Dịch nghĩa và diễn nghĩa</h3><p style="white-space:pre-line">${p.translation}</p></section>
+  <section class="article-section" id="explain"><h3>4. Chú giải và ý nghĩa</h3><p style="white-space:pre-line">${p.explain}</p></section>
+  <section class="article-section" id="practice"><h3>5. Hướng dẫn thực hành</h3><p style="white-space:pre-line">${p.practice}</p></section>
+  <div class="note"><strong>Lưu ý về văn bản:</strong> ${p.source||"Các bản văn có thể khác nhau giữa truyền thống và ấn bản. Nên đối chiếu nguồn kinh điển trước khi sử dụng trong nghi thức."}</div>
+ </article>`;
  window.scrollTo(0,0);
 }
-
-function renderSutras() {
- const q=document.getElementById("search").value.toLowerCase();
- const box=document.getElementById("sutraList");
- box.innerHTML="";
- sutras.filter(s=>s.name.toLowerCase().includes(q))
- .forEach(s=>{
-  const div=document.createElement("div");
-  div.className="card";
-  const h=document.createElement("h3");
-  h.textContent=s.name;
-  const p=document.createElement("p");
-  p.textContent=s.intro;
-  const b=document.createElement("button");
-  b.className="action";
-  b.textContent="Đọc giới thiệu";
-  b.onclick=()=>openSutra(s.id);
-  div.append(h,p,b);
-  box.appendChild(div);
+function changeFont(step){
+ const el=document.getElementById("article");
+ if(!el)return;
+ const current=parseFloat(getComputedStyle(el).fontSize);
+ el.style.fontSize=Math.max(14,Math.min(24,current+step))+"px";
+}
+function searchSite(value){
+ const q=value.trim().toLowerCase();
+ const box=document.getElementById("searchResults");
+ if(!box)return;
+ if(!q){box.innerHTML="";return;}
+ const found=[];
+ Object.keys(pages).forEach(id=>{
+  if((pages[id].title+" "+pages[id].subtitle+" "+pages[id].kind).toLowerCase().includes(q))
+   found.push(`<div class="card"><h3>${pages[id].title}</h3><p>${pages[id].subtitle}</p><button class="btn" onclick="openPage('${id}')">Mở bài đọc</button></div>`);
  });
-}
-
-function openSutra(id) {
- current=sutras.find(s=>s.id===id);
- document.getElementById("readerTitle").textContent=current.name;
- document.getElementById("readerText").textContent=current.text;
- document.getElementById("readerText").style.fontSize=fontSize+"px";
- updateFavoriteButton();
- showPage("reader");
-}
-
-function changeFont(amount) {
- fontSize=Math.max(14,Math.min(30,fontSize+amount));
- document.getElementById("readerText").style.fontSize=fontSize+"px";
-}
-
-function toggleFavorite() {
- if(!current) return;
- if(favorites.includes(current.id)) {
-  favorites=favorites.filter(id=>id!==current.id);
- } else {
-  favorites.push(current.id);
- }
- localStorage.setItem("favorites",JSON.stringify(favorites));
- updateFavoriteButton();
-}
-
-function updateFavoriteButton() {
- document.getElementById("favoriteBtn").textContent=
- favorites.includes(current.id)?"♥ Đã yêu thích":"♡ Lưu yêu thích";
-}
-
-function renderSaved() {
- const box=document.getElementById("savedList");
- box.innerHTML="";
- const list=sutras.filter(s=>favorites.includes(s.id));
- if(!list.length) {
-  box.textContent="Bạn chưa lưu kinh nào.";
-  return;
- }
- list.forEach(s=>{
-  const div=document.createElement("div");
-  div.className="card";
-  const h=document.createElement("h3");
-  h.textContent=s.name;
-  const b=document.createElement("button");
-  b.className="action";
-  b.textContent="Mở kinh";
-  b.onclick=()=>openSutra(s.id);
-  div.append(h,b);
-  box.appendChild(div);
+ teachings.forEach(t=>{
+  if(t.join(" ").toLowerCase().includes(q))
+   found.push(`<div class="card"><h3>${t[0]}</h3><p>${t[1]}</p><p>${t[2]}</p></div>`);
  });
+ box.innerHTML=found.length?found.join(""):'<div class="empty">Chưa tìm thấy nội dung phù hợp.</div>';
 }
-
-function toggleDark() {
- document.body.classList.toggle("dark");
- localStorage.setItem("darkMode",document.body.classList.contains("dark"));
-}
-
-if(localStorage.getItem("darkMode")==="true") {
- document.body.classList.add("dark");
-}
-
-document.getElementById("audioFile").addEventListener("change",function(){
- const file=this.files[0];
- if(file) {
-  document.getElementById("player").src=URL.createObjectURL(file);
- }
-});
-
-renderSutras();
+home();
 </script>
-
 </body>
 </html>
-
