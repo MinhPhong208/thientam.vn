@@ -23,7 +23,7 @@ Website hướng đến ba giá trị:
 - Vô ngã
 - Ngũ giới
 - Lục Độ Ba La Mật
-
+- Cuộc đời Đức Phật Thích Ca Mâu Ni
 ### Kinh & Chú
 - Bát Nhã Tâm Kinh
 - Chú Bát Nhã
