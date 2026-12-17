@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f1e7">
-<meta name="description" content="Phật Pháp – Thiền Tâm: tìm hiểu giáo lý, kinh điển, thần chú và thực hành chánh niệm.">
+<meta name="description" content="Phật Pháp – Thiền Tâm: tìm hiểu Phật giáo căn bản, cuộc đời Đức Phật, giáo lý, kinh điển và thần chú.">
 <title>Phật Pháp – Thiền Tâm</title>
 <style>
 :root{
@@ -151,7 +151,7 @@ p{margin:7px 0}
 .note{font-size:13px;color:var(--muted);background:#f8f4ec;padding:12px;border-radius:9px}
 .empty{padding:18px;text-align:center;color:var(--muted)}
 
-/* PHẦN BỔ SUNG: CÂU CHUYỆN CUỘC ĐỜI ĐỨC PHẬT */
+/* CÂU CHUYỆN CUỘC ĐỜI ĐỨC PHẬT */
 .life-intro{
   background:#eee5d5;border:1px solid #dfcfb5;
   border-radius:15px;padding:18px;margin-bottom:18px;
@@ -191,9 +191,32 @@ p{margin:7px 0}
   background:#f8f4ec;border-radius:9px;
 }
 
+/* THÔNG TIN CHỦ WEBSITE */
 footer{
-  background:#eee5d5;text-align:center;padding:25px 15px;
-  color:#665647;border-top:1px solid var(--line);font-size:13px;
+  background:#eee5d5;text-align:center;padding:28px 17px;
+  color:#665647;border-top:1px solid var(--line);font-size:14px;
+}
+.footer-title{
+  font-family:Georgia,serif;font-size:20px;
+  color:#663b32;margin-bottom:12px;
+}
+.footer-info{margin:6px 0}
+.footer-info a{color:#663b32;text-decoration:none}
+.footer-message{
+  max-width:720px;margin:20px auto 0;padding-top:17px;
+  border-top:1px solid #dfcfb5;
+  font-family:Georgia,serif;font-size:16px;
+  line-height:1.9;color:#584638;
+}
+.footer-buddha{
+  margin:22px auto 0;
+  padding-top:16px;
+  border-top:1px solid #dfcfb5;
+  font-family:Georgia,serif;
+  font-size:19px;
+  font-weight:bold;
+  color:#663b32;
+  letter-spacing:.5px;
 }
 @media(min-width:650px){
   .hero-image{min-height:340px}
@@ -232,11 +255,29 @@ footer{
 <main id="app"></main>
 
 <footer>
-  <div style="font-family:Georgia,serif;font-size:17px;color:#663b32">
-    Nam Mô Bổn Sư Thích Ca Mâu Ni Phật
+  <div class="footer-title">Phật Pháp – Thiền Tâm</div>
+
+  <p class="footer-info">
+    <strong>Chủ website:</strong> Nguyễn Minh Phong
+  </p>
+
+  <p class="footer-info">
+    <strong>Số điện thoại:</strong>
+    <a href="tel:0339260805">0339260805</a>
+  </p>
+
+  <p class="footer-info">
+    <strong>Email:</strong>
+    <a href="mailto:phogrbray@gmail.com">phogrbray@gmail.com</a>
+  </p>
+
+  <div class="footer-message">
+    “Đây là một trang web chủ yếu về Phật Giáo cơ bản không phải là một web triết lý thâm sâu. Tôi mong quý vị sẽ sống tốt và có duyên với Phật Pháp”
   </div>
-  <p>Phật Pháp – Thiền Tâm</p>
-  <p>Nơi tìm hiểu giáo pháp và nuôi dưỡng sự tỉnh thức.</p>
+
+  <div class="footer-buddha">
+    Nam Mô A Di Đà Phật
+  </div>
 </footer>
 
 <script>
@@ -430,7 +471,7 @@ const teachings=[
 ["Lục Độ Ba La Mật","Sáu hạnh thực hành","Bố thí, trì giới, nhẫn nhục, tinh tấn, thiền định và trí tuệ."]
 ];
 
-/* PHẦN BỔ SUNG: NỘI DUNG CUỘC ĐỜI ĐỨC PHẬT */
+/* CUỘC ĐỜI ĐỨC PHẬT */
 const buddhaLife=[
 {
 number:"CHẶNG 01",
@@ -502,16 +543,16 @@ function setActive(name){
  const btn=[...document.querySelectorAll("nav button")].find(b=>b.textContent.trim()===name);
  if(btn)btn.classList.add("active");
 }
+
 function home(){
  setActive("Trang chủ");
  app.innerHTML=`
  <section class="welcome">
   <div class="eyebrow">CHÀO MỪNG BẠN ĐẾN VỚI THƯ VIỆN</div>
-  <h2>Trở về với sự tỉnh thức</h2>
-  <p class="muted">Phật Pháp – Thiền Tâm là nơi tìm hiểu giáo lý, kinh điển và phương pháp thực hành. Mỗi nội dung được trình bày rõ ràng để người đọc có thể học hỏi, suy ngẫm và ứng dụng vào đời sống.</p>
+  <h2>Phật Pháp – Thiền Tâm</h2>
+  <p class="muted">Đây là nơi tìm hiểu Phật giáo căn bản, cuộc đời Đức Phật, các giáo lý, kinh điển và phương pháp thực hành. Nội dung được trình bày rõ ràng, gần gũi, giúp người đọc có thể tìm hiểu Phật Pháp một cách dễ dàng.</p>
  </section>
 
- <!-- PHẦN MỚI: CUỘC ĐỜI ĐỨC PHẬT TRÊN TRANG CHỦ -->
  <section class="section" id="cuoc-doi-duc-phat">
   <div class="section-heading">
    <span>☸</span>
@@ -519,8 +560,8 @@ function home(){
   </div>
   <div class="life-intro">
    <div class="eyebrow">TỪ THÁI TỬ TẤT ĐẠT ĐA ĐẾN BẬC GIÁC NGỘ</div>
-   <p>Cuộc đời Đức Phật là hành trình tìm kiếm chân lý, vượt qua khổ đau và chỉ bày con đường tỉnh thức. Qua những câu chuyện được lưu truyền trong kinh điển và truyền thống Phật giáo, chúng ta có thể tìm hiểu hành trình từ khi Ngài đản sinh, xuất gia, tu tập, giác ngộ cho đến những năm tháng hoằng hóa và nhập Niết-bàn.</p>
-   <p class="muted">Hãy lần lượt khám phá từng chặng đường để hiểu thêm về cuộc đời và giáo pháp của Đức Phật.</p>
+   <p>Cuộc đời Đức Phật là hành trình từ khi đản sinh, trưởng thành, xuất gia, tu tập, giác ngộ cho đến những năm tháng hoằng pháp và nhập Niết-bàn. Qua những câu chuyện được lưu truyền trong kinh điển và truyền thống Phật giáo, người đọc có thể tìm hiểu thêm về cuộc đời của Đức Phật Thích Ca Mâu Ni.</p>
+   <p class="muted">Mục này trình bày các chặng đường chính trong cuộc đời Đức Phật.</p>
   </div>
 
   <div class="life-list">
@@ -541,9 +582,8 @@ function home(){
   </div>
 
   <div class="life-ending">
-   <h3>Ý nghĩa từ cuộc đời Đức Phật</h3>
-   <p>Điều quan trọng khi tìm hiểu cuộc đời Đức Phật không chỉ là ghi nhớ những sự kiện, mà còn là chiêm nghiệm con đường Ngài đã chỉ dạy: nhận diện khổ đau, hiểu nguyên nhân của khổ đau, nuôi dưỡng từ bi, phát triển trí tuệ và thực hành con đường Trung đạo.</p>
-   <p>Giáo pháp ấy nhắc nhở mỗi người hãy bắt đầu chuyển hóa từ chính thân, lời nói và tâm ý của mình trong đời sống hằng ngày.</p>
+   <h3>Những dấu mốc trong cuộc đời Đức Phật</h3>
+   <p>Các sự kiện đản sinh, xuất gia, thành đạo, chuyển Pháp luân, hoằng pháp và nhập Niết-bàn là những dấu mốc quan trọng trong lịch sử và truyền thống Phật giáo.</p>
   </div>
 
   <div class="life-disclaimer">
@@ -558,33 +598,33 @@ function home(){
   <div>
    <div class="label">KINH ĐIỂN NỔI BẬT</div>
    <h2>Bát Nhã Tâm Kinh</h2>
-   <p>Khám phá trí tuệ Bát Nhã, giáo lý tính Không và con đường nhìn sâu vào bản chất duyên sinh của các pháp.</p>
-   <button class="btn" onclick="openPage('prajna')">Đọc toàn văn kinh</button>
+   <p>Tìm hiểu một bản kinh tiêu biểu thuộc hệ thống kinh điển Bát Nhã.</p>
+   <button class="btn" onclick="openPage('prajna')">Đọc nội dung kinh</button>
   </div>
   <div class="quote">“Sắc bất dị không, không bất dị sắc.”</div>
  </section>
 
  <section class="section">
-  <div class="section-heading"><span>☸</span><h2>Khám phá giáo pháp</h2></div>
-  <p class="muted">Những nền tảng quan trọng giúp người học hiểu giáo lý và định hướng con đường tu tập.</p>
+  <div class="section-heading"><span>☸</span><h2>Khám phá nội dung</h2></div>
+  <p class="muted">Các chuyên mục giúp người đọc tìm hiểu những kiến thức Phật giáo căn bản.</p>
   <div class="grid">
    ${[
-    ["☸","Giáo lý căn bản","Tứ Diệu Đế, Bát Chánh Đạo, duyên khởi.","phat"],
-    ["📖","Kinh điển","Tìm hiểu các bài kinh và lời dạy.","kinh"],
+    ["☸","Phật học căn bản","Tìm hiểu cuộc đời Đức Phật và giáo lý.","phat"],
+    ["📖","Kinh điển","Tìm hiểu các bài kinh Phật.","kinh"],
     ["ॐ","Chú & Thần chú","Các bài chú được trình bày riêng biệt.","kinh"],
-    ["♧","Thiền tập","Hơi thở, chánh niệm và tỉnh thức.","thuchanh"],
-    ["☯","Đạo học","Đạo, Đức, Vô vi và thuận tự nhiên.","dao"],
-    ["♡","Đời sống tỉnh thức","Từ bi, nhân quả, hiếu đạo và buông xả.","thuchanh"]
+    ["♧","Thực hành Phật pháp","Những phương pháp thực hành căn bản.","thuchanh"],
+    ["☯","Đạo học","Tìm hiểu một số tư tưởng Đạo gia.","dao"],
+    ["♡","Đời sống đạo đức","Từ bi, nhân quả, hiếu đạo và làm việc thiện.","thuchanh"]
    ].map(x=>`<div class="tile"><div class="symbol">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><button class="btn secondary" onclick="category('${x[3]}')">Khám phá</button></div>`).join("")}
   </div>
  </section>
 
  <section class="section">
-  <div class="section-heading"><span>✿</span><h2>Giáo lý nên tìm hiểu</h2></div>
+  <div class="section-heading"><span>✿</span><h2>Giáo lý căn bản</h2></div>
   ${teachings.slice(0,3).map(t=>`
    <div class="card"><h3>${t[0]}</h3><p><strong>${t[1]}</strong></p><p>${t[2]}</p></div>
   `).join("")}
-  <button class="btn secondary" onclick="category('phat')">Xem toàn bộ giáo lý</button>
+  <button class="btn secondary" onclick="category('phat')">Xem các giáo lý khác</button>
  </section>
 
  <section class="section">
@@ -597,12 +637,9 @@ function home(){
     <button class="btn secondary" onclick="openPage('${id}')">Mở trang đọc</button></div>
    </div></div>
   `).join("")}
- </section>
-
- <section class="section quote">
-  Từ bi giúp tâm rộng mở. Trí tuệ giúp ta thấy rõ. Thực hành chân chính là đem hiểu biết ấy vào từng việc nhỏ trong đời sống.
  </section>`;
 }
+
 function category(type){
  if(type==="kinh"){
   setActive("Kinh & Chú");
@@ -619,30 +656,31 @@ function category(type){
  }else if(type==="phat"){
   setActive("Phật học");
   app.innerHTML=`<button class="back" onclick="home()">← Trang chủ</button>
-   <div class="eyebrow">HỌC HIỂU GIÁO PHÁP</div><h2>Phật học căn bản</h2>
-   <p class="muted">Tìm hiểu những giáo lý nền tảng và cách ứng dụng vào đời sống hằng ngày.</p>
-   ${teachings.map(t=>`<div class="card"><h3>${t[0]}</h3><p><strong>${t[1]}</strong></p><p>${t[2]}</p></div>`).join("")}
-   <div class="quote">Học giáo pháp không chỉ để ghi nhớ lời dạy, mà còn để quan sát, suy xét và thực hành.</div>`;
+   <div class="eyebrow">KIẾN THỨC PHẬT GIÁO</div><h2>Phật học căn bản</h2>
+   <p class="muted">Tìm hiểu những giáo lý nền tảng và kiến thức căn bản trong Phật giáo.</p>
+   <div class="card"><h3>Cuộc đời Đức Phật</h3><p>Tìm hiểu các dấu mốc quan trọng từ khi Đức Phật đản sinh, xuất gia, thành đạo, hoằng pháp cho đến khi nhập Niết-bàn.</p><button class="btn secondary" onclick="home();setTimeout(()=>document.getElementById('cuoc-doi-duc-phat').scrollIntoView(),100)">Xem cuộc đời Đức Phật</button></div>
+   ${teachings.map(t=>`<div class="card"><h3>${t[0]}</h3><p><strong>${t[1]}</strong></p><p>${t[2]}</p></div>`).join("")}`;
  }else if(type==="dao"){
   setActive("Đạo học");
   app.innerHTML=`<button class="back" onclick="home()">← Trang chủ</button>
    <div class="eyebrow">TÌM HIỂU ĐẠO HỌC</div><h2>Đạo học</h2>
-   <div class="card"><h3>Đạo là gì?</h3><p>Đạo có thể hiểu là nguyên lý và con đường vận hành tự nhiên của vạn vật. Trong Đạo Đức Kinh, Đạo không dễ được nắm bắt bằng một định nghĩa cố định.</p></div>
-   <div class="card"><h3>Đức</h3><p>Đức là cách biểu hiện của sự phù hợp với Đạo trong đời sống: chân thành, khiêm nhường, không cưỡng cầu và biết giữ sự hài hòa.</p></div>
-   <div class="card"><h3>Vô vi</h3><p>Vô vi không phải là không làm gì. Đó là hành động không gượng ép, không can thiệp trái lẽ tự nhiên và không chạy theo ham muốn vô độ.</p></div>
-   <div class="card"><h3>Khiêm nhu</h3><p>Nước mềm mại nhưng có sức nuôi dưỡng muôn vật. Tinh thần khiêm nhu nhắc con người không tự cao và không tranh hơn thua.</p></div>
-   <div class="card"><h3>Đạo Đức Kinh</h3><p>Tác phẩm kinh điển gắn với Lão Tử, bàn về Đạo, Đức, vô vi và nghệ thuật sống thuận tự nhiên.</p></div>`;
+   <div class="card"><h3>Đạo là gì?</h3><p>Đạo là một khái niệm trung tâm trong tư tưởng Đạo gia, được trình bày trong các tác phẩm như Đạo Đức Kinh.</p></div>
+   <div class="card"><h3>Đức</h3><p>Đức là khái niệm quan trọng trong Đạo Đức Kinh, nói đến phẩm chất và sự biểu hiện của Đạo trong đời sống.</p></div>
+   <div class="card"><h3>Vô vi</h3><p>Vô vi là tư tưởng hành động không gượng ép, không cưỡng cầu và không can thiệp trái với lẽ tự nhiên.</p></div>
+   <div class="card"><h3>Khiêm nhu</h3><p>Tư tưởng khiêm nhu nhắc con người tránh tự cao, biết nhường nhịn và không tranh hơn thua.</p></div>
+   <div class="card"><h3>Đạo Đức Kinh</h3><p>Tác phẩm kinh điển gắn với Lão Tử, trình bày các nội dung về Đạo, Đức và vô vi.</p></div>`;
  }else{
   setActive("Thực hành");
   app.innerHTML=`<button class="back" onclick="home()">← Trang chủ</button>
-   <div class="eyebrow">ĐƯA GIÁO PHÁP VÀO ĐỜI SỐNG</div><h2>Thực hành tỉnh thức</h2>
+   <div class="eyebrow">THỰC HÀNH PHẬT PHÁP</div><h2>Thực hành căn bản</h2>
    <div class="card"><h3>Thiền hơi thở</h3><p>Chọn tư thế ngồi vững vàng, thả lỏng thân thể. Nhận biết hơi thở vào và hơi thở ra tự nhiên. Khi tâm đi xa, nhẹ nhàng đưa sự chú ý trở về hơi thở.</p></div>
-   <div class="card"><h3>Chánh niệm trong đời sống</h3><p>Khi ăn, biết mình đang ăn. Khi đi, biết mình đang đi. Khi nói, nhận biết lời nói có chân thật, cần thiết và gây tổn thương hay không.</p></div>
+   <div class="card"><h3>Chánh niệm trong đời sống</h3><p>Khi ăn, biết mình đang ăn. Khi đi, biết mình đang đi. Khi nói, chú ý lời nói có chân thật và gây tổn thương hay không.</p></div>
    <div class="card"><h3>Nuôi dưỡng tâm từ</h3><p>Thực tập mong muốn mình và người khác được an lành. Tâm từ cần đi cùng sự sáng suốt và hành động không gây hại.</p></div>
-   <div class="card"><h3>Quán chiếu vô thường</h3><p>Quan sát sự thay đổi của thân thể, cảm xúc và hoàn cảnh. Nhận ra sự đổi thay để bớt cố chấp, không phải để bi quan.</p></div>
+   <div class="card"><h3>Giữ gìn Ngũ giới</h3><p>Không sát sinh, không trộm cắp, không tà hạnh, không nói dối và không sử dụng chất gây say nghiện làm mất chánh niệm.</p></div>
    <div class="card"><h3>Hồi hướng</h3><p>Sau khi làm việc thiện hoặc thực hành tu tập, khởi tâm mong điều lành ấy góp phần đem lại an vui cho mọi người và chúng sinh.</p></div>`;
  }
 }
+
 function openPage(id){
  const p=pages[id];
  if(!p)return;
@@ -675,12 +713,14 @@ function openPage(id){
  </article>`;
  window.scrollTo(0,0);
 }
+
 function changeFont(step){
  const el=document.getElementById("article");
  if(!el)return;
  const current=parseFloat(getComputedStyle(el).fontSize);
  el.style.fontSize=Math.max(14,Math.min(24,current+step))+"px";
 }
+
 function searchSite(value){
  const q=value.trim().toLowerCase();
  const box=document.getElementById("searchResults");
@@ -695,8 +735,13 @@ function searchSite(value){
   if(t.join(" ").toLowerCase().includes(q))
    found.push(`<div class="card"><h3>${t[0]}</h3><p>${t[1]}</p><p>${t[2]}</p></div>`);
  });
+ buddhaLife.forEach(item=>{
+  if((item.title+" "+item.story).toLowerCase().includes(q))
+   found.push(`<div class="card"><h3>${item.title}</h3><p>${item.story}</p></div>`);
+ });
  box.innerHTML=found.length?found.join(""):'<div class="empty">Chưa tìm thấy nội dung phù hợp.</div>';
 }
+
 home();
 </script>
 </body>
