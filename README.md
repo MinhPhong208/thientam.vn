@@ -94,3 +94,62 @@ Các phần giới thiệu, nguyên văn, phiên âm, dịch nghĩa, chú giải
 ---
 
 Nam Mô Bổn Sư Thích Ca Mâu Ni Phật.
+
+---
+
+## 7. Định hướng phát triển thư viện Phật Pháp – Thiền Tâm
+
+Website sẽ được phát triển thành một thư viện tra cứu Phật giáo và Đạo giáo có hệ thống, cung cấp kiến thức từ căn bản đến chuyên sâu.
+
+### 7.1. Mở rộng thư viện kinh điển
+- Kinh Kim Cang.
+- Kinh Pháp Hoa.
+- Kinh A Di Đà.
+- Kinh Địa Tạng.
+- Kinh Dược Sư.
+- Các kinh điển quan trọng khác.
+
+Mỗi bộ kinh có một trang riêng, trình bày đầy đủ nội dung theo bản văn được xác định, kèm giới thiệu, phiên âm, dịch nghĩa, giải thích và nguồn tham khảo.
+
+### 7.2. Mở rộng thư viện thần chú
+- Chú Đại Bi.
+- Chú Bát Nhã.
+- Lục Tự Đại Minh Chú.
+- Chú Dược Sư.
+- Các thần chú Phật giáo khác.
+
+Mỗi thần chú được trình bày trên một trang độc lập, không gộp nhiều bài vào cùng một trang.
+
+### 7.3. Phát triển chuyên mục Đạo học
+- Đạo Đức Kinh.
+- Nam Hoa Kinh.
+- Âm Dương và Ngũ Hành.
+- Bát Quái.
+- Tư tưởng Lão Tử và Trang Tử.
+- Đạo giáo Chính Thống.
+- Các nghi lễ, kinh văn và truyền thống Đạo giáo.
+
+Nội dung Đạo giáo phải được phân biệt rõ với Phật giáo, bảo đảm đúng nguồn gốc và truyền thống.
+
+### 7.4. Hoàn thiện hệ thống tra cứu
+- Tìm kiếm nội dung toàn văn.
+- Tra cứu thuật ngữ Phật học và Đạo học.
+- Mục lục riêng cho từng chuyên mục.
+- Đánh dấu bài viết yêu thích.
+- Ghi chú và lưu lại vị trí đang đọc.
+
+### 7.5. Nâng cao trải nghiệm đọc
+- Điều chỉnh cỡ chữ.
+- Giao diện tối ưu cho điện thoại.
+- Bố cục rõ ràng, dễ theo dõi.
+- Hỗ trợ đọc tụng và thực hành.
+- Bổ sung nguồn tham khảo cho từng nội dung.
+
+### 7.6. Nguyên tắc biên soạn
+- Tôn trọng nguyên văn và nguồn gốc kinh điển.
+- Không tự ý thay đổi hoặc sáng tác kinh văn, thần chú.
+- Ghi rõ bản dịch, phiên âm và dị bản khi có.
+- Phân biệt nội dung chính thống với tài liệu tham khảo.
+- Không đưa ra những khẳng định thiếu căn cứ.
+
+**Tôn chỉ: Học để hiểu – Tu để chuyển hóa – Sống để tỉnh thức.**
