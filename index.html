@@ -3,285 +3,519 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f1e7">
-<meta name="description" content="Phật Pháp – Thiền Tâm: tìm hiểu Phật giáo căn bản, cuộc đời Đức Phật, giáo lý, kinh điển và thần chú.">
+<meta name="theme-color" content="#fff4df">
+<meta name="description" content="Phật Pháp – Thiền Tâm: tìm hiểu cuộc đời Đức Phật, giáo lý, kinh điển và thực hành Phật pháp căn bản.">
 <title>Phật Pháp – Thiền Tâm</title>
+
 <style>
 :root{
-  --bg:#f6f1e7;
-  --paper:#fffdf8;
-  --ink:#302820;
-  --muted:#6e6255;
-  --red:#663b32;
-  --red2:#4c2924;
-  --gold:#a9854e;
-  --line:#e5dac8;
-  --soft:#f0e8d9;
-  --shadow:0 5px 20px rgba(58,42,25,.06);
+  --bg:#fff6e9;
+  --paper:#fffaf1;
+  --ink:#4a291b;
+  --muted:#795d49;
+  --red:#813d1d;
+  --red2:#632d17;
+  --gold:#bd9143;
+  --line:#e6cda0;
+  --soft:#f8ead0;
+  --shadow:0 4px 16px rgba(104,65,26,.07);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:75px}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  font-size:16px;line-height:1.8;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:16px;line-height:1.75;
 }
 button,input{font:inherit}
 button{cursor:pointer}
-header{background:var(--paper)}
+header{background:#f8e6c7}
 .hero-image{
-  min-height:245px;position:relative;display:flex;
-  align-items:end;justify-content:center;text-align:center;
-  padding:30px 18px;
+  min-height:300px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  text-align:center;
+  padding:35px clamp(20px,5vw,65px);
   background:
-  linear-gradient(0deg,rgba(37,24,18,.76),rgba(37,24,18,.04)),
-  url("https://commons.wikimedia.org/wiki/Special:FilePath/A_Golden_Statue_of_the_Buddha%2C_seated_in_a_meditative_posture%2C_with_a_Dharmachakra%2C_sarnath.jpg");
-  background-position:center 43%;background-size:cover;
+    linear-gradient(90deg,rgba(255,239,207,.02) 0%,rgba(255,239,207,.08) 35%,rgba(255,239,207,.78) 57%,rgba(255,239,207,.9) 100%),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/A_Golden_Statue_of_the_Buddha%2C_seated_in_a_meditative_posture%2C_with_a_Dharmachakra%2C_sarnath.jpg");
+  background-position:center 43%;
+  background-size:cover;
 }
-.hero-title{color:#fffdf4;text-shadow:0 2px 8px #20140f}
+.hero-title{
+  width:min(600px,65%);
+  color:#71371e;
+  text-shadow:0 1px 1px rgba(255,255,255,.7);
+}
 .hero-title h1{
-  font-family:Georgia,serif;font-size:clamp(25px,6vw,36px);
-  letter-spacing:1px;margin:0 0 4px;
+  font-family:Georgia,serif;
+  font-size:clamp(25px,5vw,43px);
+  line-height:1.25;
+  letter-spacing:1px;
+  margin:0 0 10px;
 }
-.hero-title p{margin:0;color:#f5e8d0;font-size:14px}
+.hero-title p{
+  margin:0;
+  font-size:clamp(14px,2vw,19px);
+  font-style:italic;
+  color:#663a25;
+}
+.hero-ornament{
+  margin:17px auto 0;
+  color:#b18a43;
+  font-size:30px;
+  letter-spacing:8px;
+}
 nav{
-  display:flex;overflow-x:auto;position:sticky;top:0;z-index:10;
-  background:#fffdf8;border-bottom:1px solid var(--line);
-  box-shadow:0 3px 12px #33200b0a;
+  display:flex;
+  overflow-x:auto;
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(255,248,235,.97);
+  border:1px solid var(--line);
+  border-radius:0 0 13px 13px;
+  box-shadow:0 3px 12px rgba(82,48,20,.07);
+  scrollbar-width:none;
 }
+nav::-webkit-scrollbar{display:none}
 nav button{
-  flex:0 0 auto;border:0;background:transparent;color:var(--red);
-  padding:13px 17px;font-size:14px;font-weight:650;
+  flex:1 0 auto;
+  border:0;
+  border-right:1px solid var(--line);
+  background:transparent;
+  color:var(--red);
+  padding:13px 18px;
+  font-size:15px;
+  font-weight:650;
+  white-space:nowrap;
 }
-nav button.active{border-bottom:3px solid var(--gold);color:var(--red2)}
-main{max-width:900px;margin:auto;padding:22px 15px 65px}
-.welcome{
-  background:var(--paper);border:1px solid var(--line);
-  border-radius:16px;padding:21px;margin-bottom:22px;
+nav button:last-child{border-right:0}
+nav button.active{
+  color:var(--red2);
+  border-bottom:3px solid var(--gold);
+  background:#fff3dc;
 }
-.eyebrow{color:var(--gold);font-size:12px;font-weight:750;letter-spacing:1.4px}
+main{
+  max-width:1050px;
+  margin:auto;
+  padding:28px 20px 60px;
+}
 h2,h3{font-family:Georgia,"Times New Roman",serif}
-h2{color:var(--red);font-size:25px;line-height:1.4;margin:5px 0 10px}
-h3{color:var(--red);font-size:19px;margin:0 0 7px}
+h2{
+  color:var(--red);
+  font-size:27px;
+  line-height:1.4;
+  margin:6px 0 12px;
+}
+h3{color:var(--red);font-size:20px;margin:0 0 8px}
 p{margin:7px 0}
 .muted{color:var(--muted)}
-.section{margin:28px 0}
+.eyebrow{
+  color:#a47b35;
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:1.5px;
+}
+.section{margin:35px 0}
 .section-heading{
-  display:flex;align-items:center;gap:10px;
-  margin-bottom:13px;padding-bottom:9px;
-  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:17px;
 }
-.section-heading h2{font-size:22px;margin:0}
-.section-heading span{color:var(--gold);font-size:20px}
-.feature{
-  display:grid;grid-template-columns:1fr;gap:15px;
-  background:#eee5d5;border:1px solid #dfcfb5;
-  border-radius:16px;padding:20px;
+.section-heading span{
+  color:var(--gold);
+  font-size:30px;
+  line-height:1;
 }
-.feature .label{font-size:12px;color:#8b6c3d;font-weight:750;letter-spacing:1px}
-.feature h2{font-size:25px}
+.section-heading h2{font-size:26px;margin:0}
+.welcome{
+  text-align:center;
+  padding:24px 22px;
+  margin-bottom:30px;
+  background:linear-gradient(135deg,#fff8e9,#f8e8ca);
+  border:1px solid var(--line);
+  border-radius:15px;
+}
+.welcome h2{font-size:27px}
+.welcome p{max-width:800px;margin:8px auto;color:#70533e}
+.home-hero{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:22px;
+  align-items:center;
+  background:#f8e8cb;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:15px;
+  margin-bottom:30px;
+}
+.home-hero img{
+  width:100%;
+  height:245px;
+  object-fit:cover;
+  border-radius:12px;
+}
+.home-hero-content{padding:12px}
+.home-hero-content h2{font-size:25px}
 .btn{
-  display:inline-block;border:0;border-radius:24px;
-  background:var(--red);color:white;padding:10px 18px;
-  font-size:14px;font-weight:650;margin-top:10px;
+  display:inline-block;
+  border:0;
+  border-radius:22px;
+  background:var(--red);
+  color:#fff9ed;
+  padding:9px 18px;
+  font-size:14px;
+  font-weight:650;
+  margin-top:10px;
+  transition:background .2s,transform .2s;
 }
-.btn.secondary{background:var(--soft);color:var(--red)}
+.btn:hover{background:var(--red2)}
+.btn:active{transform:scale(.97)}
+.btn.secondary{
+  background:#fff2dc;
+  color:var(--red);
+  border:1px solid var(--line);
+}
 .grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
 }
-.tile,.card{
-  background:var(--paper);border:1px solid var(--line);
-  border-radius:14px;padding:16px;box-shadow:var(--shadow);
+.tile{
+  text-align:center;
+  background:linear-gradient(145deg,#fff7e8,#f8e8cd);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:19px 15px;
+  box-shadow:var(--shadow);
 }
-.tile .symbol{font-size:25px;color:var(--gold);margin-bottom:4px}
-.tile h3{font-family:inherit;font-size:16px}
-.tile p,.card p{font-size:14px;color:var(--muted)}
-.card{margin:11px 0}
-.card-top{display:flex;gap:13px;align-items:flex-start}
-.card-icon{
-  flex:0 0 48px;height:48px;border-radius:12px;
-  display:grid;place-items:center;background:var(--soft);
-  color:var(--gold);font-size:23px;
+.tile .symbol{
+  font-size:42px;
+  line-height:1.2;
+  color:var(--gold);
+  margin-bottom:8px;
 }
-.card-body{flex:1;min-width:0}
-.card h3{font-family:inherit;font-size:17px}
-.card .btn{margin-top:7px}
-.quote{
-  background:#eee5d5;border-left:4px solid var(--gold);
-  border-radius:10px;padding:18px;color:#584638;
-  font-family:Georgia,serif;font-size:18px;
+.tile h3{font-size:20px}
+.tile p{font-size:15px;color:var(--muted)}
+.home-topic{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:17px 19px;
+  margin:12px 0;
+  box-shadow:var(--shadow);
+}
+.home-topic h3{margin-bottom:7px}
+.home-topic p{color:var(--muted);font-size:15px}
+.feature-row{
+  display:grid;
+  grid-template-columns:180px 1fr;
+  gap:17px;
+  align-items:center;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:9px;
+  margin:13px 0;
+  box-shadow:var(--shadow);
+}
+.feature-row img{
+  width:100%;
+  height:145px;
+  object-fit:cover;
+  border-radius:10px;
+}
+.feature-row h3{font-size:19px}
+.feature-row p{font-size:15px;color:var(--muted)}
+.quote,.home-quote{
+  background:#f7e9d0;
+  border-left:4px solid var(--gold);
+  border-radius:9px;
+  padding:18px;
+  color:#68452e;
+  font-family:Georgia,serif;
+  font-size:18px;
 }
 .search{
-  width:100%;padding:13px 16px;border:1px solid var(--line);
-  border-radius:25px;background:var(--paper);color:var(--ink);
+  width:100%;
+  padding:13px 16px;
+  border:1px solid var(--line);
+  border-radius:25px;
+  background:var(--paper);
+  color:var(--ink);
 }
-.search::placeholder{color:#817567}
-.content-page{
-  background:var(--paper);border:1px solid var(--line);
-  border-radius:16px;padding:20px;
+.search::placeholder{color:#897461}
+.card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  margin:12px 0;
+  box-shadow:var(--shadow);
 }
+.card-top{display:flex;gap:13px;align-items:flex-start}
+.card-icon{
+  flex:0 0 48px;
+  height:48px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:var(--soft);
+  color:var(--gold);
+  font-size:23px;
+}
+.card-body{flex:1;min-width:0}
+.card h3{font-family:inherit;font-size:18px}
+.card p{font-size:15px;color:var(--muted)}
 .back{
-  border:0;background:var(--soft);color:var(--red);
-  border-radius:22px;padding:9px 15px;margin-bottom:15px;
+  border:1px solid var(--line);
+  background:#fff8e9;
+  color:var(--red);
+  border-radius:22px;
+  padding:9px 16px;
+  margin-bottom:17px;
   font-weight:650;
 }
-.article-title{font-size:28px;margin:7px 0}
-.article-subtitle{color:var(--muted);font-size:14px}
-.article-tools{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.article-tools button{
-  background:var(--soft);border:1px solid var(--line);
-  border-radius:20px;padding:7px 12px;color:var(--red);
+.content-page{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px;
+  box-shadow:var(--shadow);
 }
-.article-section{margin:25px 0}
+.article-title{font-size:29px;margin:7px 0}
+.article-subtitle{color:var(--muted);font-size:14px}
+.article-tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.article-tools button{
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:8px 13px;
+  color:var(--red);
+}
+.article-section{margin:27px 0}
 .article-section h3{
   border-bottom:1px solid var(--line);
-  padding-bottom:8px;margin-bottom:12px;
+  padding-bottom:9px;
+  margin-bottom:13px;
 }
 .scripture{
-  background:#f5efe4;border-left:4px solid var(--gold);
-  border-radius:9px;padding:17px;
-  white-space:pre-line;overflow-wrap:anywhere;
-  line-height:2.05;font-family:Georgia,serif;font-size:17px;
+  background:#fbf1df;
+  border-left:4px solid var(--gold);
+  border-radius:10px;
+  padding:18px;
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+  line-height:2.05;
+  font-family:Georgia,serif;
+  font-size:17px;
 }
 .contents-list{
-  background:#f8f4ec;border:1px solid var(--line);
-  border-radius:10px;padding:14px 17px;
+  background:#fff6e7;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px 18px;
 }
-.contents-list a{display:block;color:var(--red);text-decoration:none;padding:3px 0}
-.note{font-size:13px;color:var(--muted);background:#f8f4ec;padding:12px;border-radius:9px}
+.contents-list a{
+  display:block;
+  color:var(--red);
+  text-decoration:none;
+  padding:4px 0;
+}
+.contents-list a:hover{text-decoration:underline}
+.note{
+  font-size:13px;
+  color:var(--muted);
+  background:#fbf1df;
+  padding:13px;
+  border-radius:10px;
+}
 .empty{padding:18px;text-align:center;color:var(--muted)}
-
-/* CÂU CHUYỆN CUỘC ĐỜI ĐỨC PHẬT */
 .life-intro{
-  background:#eee5d5;border:1px solid #dfcfb5;
-  border-radius:15px;padding:18px;margin-bottom:18px;
+  background:#f8ebd5;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:19px;
+  margin-bottom:18px;
 }
-.life-list{display:grid;grid-template-columns:1fr;gap:16px}
+.life-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
 .life-card{
-  overflow:hidden;background:var(--paper);
-  border:1px solid var(--line);border-radius:15px;
+  overflow:hidden;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
   box-shadow:var(--shadow);
 }
 .life-card img{
-  display:block;width:100%;height:220px;
-  object-fit:cover;background:#e8dfd1;
+  display:block;
+  width:100%;
+  height:205px;
+  object-fit:cover;
+  background:#eadcc4;
 }
-.life-card-content{padding:17px}
+.life-card-content{padding:16px 18px}
 .life-number{
-  color:var(--gold);font-size:12px;
-  font-weight:750;letter-spacing:1.2px;
+  color:#a47b35;
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:1.4px;
 }
-.life-card h3{font-family:Georgia,serif;font-size:20px;margin:4px 0 8px}
-.life-card p{font-size:14px;color:var(--muted)}
+.life-card h3{font-size:20px;margin:5px 0 8px}
+.life-card p{font-size:14px;color:var(--muted);line-height:1.8}
 .life-caption{
-  display:block;font-size:12px;color:#887966;
-  margin-top:10px;padding-top:9px;
+  display:block;
+  font-size:12px;
+  color:#887966;
+  margin-top:11px;
+  padding-top:10px;
   border-top:1px solid var(--line);
 }
 .life-caption a{color:var(--red);text-decoration:underline}
 .life-ending{
-  margin-top:18px;background:#eee5d5;
+  margin-top:19px;
+  background:#f8ebd5;
   border-left:4px solid var(--gold);
-  border-radius:10px;padding:18px;
+  border-radius:10px;
+  padding:19px;
 }
 .life-ending h3{font-family:Georgia,serif}
 .life-disclaimer{
-  font-size:12px;color:var(--muted);
-  margin-top:13px;padding:12px;
-  background:#f8f4ec;border-radius:9px;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:13px;
+  padding:13px;
+  background:#fff6e7;
+  border-radius:9px;
 }
-
-/* THÔNG TIN CHỦ WEBSITE */
+.start-list{padding-left:22px}
+.start-list li{padding:6px 0;color:var(--muted)}
 footer{
-  background:#eee5d5;text-align:center;padding:28px 17px;
-  color:#665647;border-top:1px solid var(--line);font-size:14px;
+  background:linear-gradient(135deg,#f8e6c7,#f4dfb8);
+  text-align:center;
+  padding:30px 17px;
+  color:#68452e;
+  border-top:1px solid var(--line);
+  font-size:14px;
 }
 .footer-title{
-  font-family:Georgia,serif;font-size:20px;
-  color:#663b32;margin-bottom:12px;
+  font-family:Georgia,serif;
+  font-size:24px;
+  color:#71371e;
+  margin-bottom:13px;
 }
 .footer-info{margin:6px 0}
-.footer-info a{color:#663b32;text-decoration:none}
+.footer-info a{color:#71371e;text-decoration:none}
 .footer-message{
-  max-width:720px;margin:20px auto 0;padding-top:17px;
-  border-top:1px solid #dfcfb5;
-  font-family:Georgia,serif;font-size:16px;
-  line-height:1.9;color:#584638;
+  max-width:720px;
+  margin:20px auto 0;
+  padding-top:17px;
+  border-top:1px solid #dfc28f;
+  font-family:Georgia,serif;
+  font-size:16px;
+  line-height:1.9;
+  color:#68452e;
 }
 .footer-buddha{
   margin:22px auto 0;
   padding-top:16px;
-  border-top:1px solid #dfcfb5;
+  border-top:1px solid #dfc28f;
   font-family:Georgia,serif;
-  font-size:19px;
+  font-size:20px;
   font-weight:bold;
-  color:#663b32;
+  color:#71371e;
   letter-spacing:.5px;
 }
-@media(min-width:650px){
-  .hero-image{min-height:340px}
-  main{padding-top:30px}
-  .feature{grid-template-columns:1.4fr 1fr;align-items:center}
-  .content-page{padding:30px}
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .life-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .life-card img{height:230px}
+@media(max-width:650px){
+  .hero-image{
+    min-height:245px;
+    justify-content:center;
+    background-position:35% center;
+    background-image:
+      linear-gradient(0deg,rgba(255,239,207,.86),rgba(255,239,207,.15) 85%),
+      url("https://commons.wikimedia.org/wiki/Special:FilePath/A_Golden_Statue_of_the_Buddha%2C_seated_in_a_meditative_posture%2C_with_a_Dharmachakra%2C_sarnath.jpg");
+  }
+  .hero-title{width:100%;padding-top:105px}
+  .hero-title h1{font-size:27px}
+  .hero-title p{font-size:14px}
+  main{padding:22px 14px 50px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-hero{grid-template-columns:1fr;gap:8px}
+  .home-hero img{height:210px}
+  .home-hero-content{padding:8px}
+  .life-list{grid-template-columns:1fr}
+  .life-card img{height:220px}
+  .feature-row{grid-template-columns:120px 1fr;gap:12px}
+  .feature-row img{height:125px}
+  .feature-row h3{font-size:17px}
+  .feature-row p{font-size:13px}
+  .welcome{padding:20px 16px}
+  .welcome h2{font-size:23px}
+  .section-heading h2{font-size:22px}
+  .content-page{padding:18px}
 }
 @media(max-width:370px){
   .grid{grid-template-columns:1fr}
+  .feature-row{grid-template-columns:1fr}
+  .feature-row img{height:170px}
   main{padding-left:12px;padding-right:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
   <div class="hero-image">
     <div class="hero-title">
       <h1>PHẬT PHÁP – THIỀN TÂM</h1>
-      <p>Tĩnh tâm · Trí tuệ · Từ bi</p>
+      <p>Tìm hiểu Phật pháp, kinh điển và thực hành theo lời Phật dạy.</p>
+      <div class="hero-ornament">──── ✿ ────</div>
     </div>
   </div>
 </header>
 
 <nav id="navigation">
-  <button class="active" onclick="home()">Trang chủ</button>
-  <button onclick="category('phat')">Phật học</button>
-  <button onclick="category('kinh')">Kinh & Chú</button>
-  <button onclick="category('dao')">Đạo học</button>
-  <button onclick="category('thuchanh')">Thực hành</button>
+  <button class="active" onclick="home()">⌂ Trang chủ</button>
+  <button onclick="category('phat')">☸ Phật học</button>
+  <button onclick="category('kinh')">▤ Kinh & Chú</button>
+  <button onclick="category('thuchanh')">☯ Thực hành</button>
+  <button onclick="contact()">✿ Liên hệ</button>
 </nav>
 
 <main id="app"></main>
 
-<footer>
-  <div class="footer-title">Phật Pháp – Thiền Tâm</div>
-
-  <p class="footer-info">
-    <strong>Chủ website:</strong> Nguyễn Minh Phong
-  </p>
-
-  <p class="footer-info">
-    <strong>Số điện thoại:</strong>
+<footer id="contact">
+  <div class="footer-title">Nam Mô Bổn Sư Thích Ca Mâu Ni Phật</div>
+  <p class="footer-info"><strong>Phật Pháp – Thiền Tâm</strong></p>
+  <p class="footer-info"><strong>Chủ website:</strong> Nguyễn Minh Phong</p>
+  <p class="footer-info"><strong>Số điện thoại:</strong>
     <a href="tel:0339260805">0339260805</a>
   </p>
-
-  <p class="footer-info">
-    <strong>Email:</strong>
+  <p class="footer-info"><strong>Email:</strong>
     <a href="mailto:phogrbray@gmail.com">phogrbray@gmail.com</a>
   </p>
-
   <div class="footer-message">
     “Đây là một trang web chủ yếu về Phật Giáo cơ bản không phải là một web triết lý thâm sâu. Tôi mong quý vị sẽ sống tốt và có duyên với Phật Pháp”
   </div>
-
-  <div class="footer-buddha">
-    Nam Mô A Di Đà Phật
-  </div>
+  <div class="footer-buddha">Nguyện đem hiểu biết và sự thực hành Phật pháp vào đời sống hằng ngày.</div>
 </footer>
 
 <script>
 const app=document.getElementById("app");
+
+/* =========================
+   THƯ VIỆN KINH VÀ CHÚ
+========================= */
 
 const pages={
 prajna:{
@@ -307,21 +541,17 @@ Dĩ vô sở đắc cố, Bồ Đề Tát Đỏa y Bát Nhã Ba La Mật Đa c�
 
 Tam thế chư Phật y Bát Nhã Ba La Mật Đa cố, đắc A Nậu Đa La Tam Miệu Tam Bồ Đề.
 
-Cố tri Bát Nhã Ba La Mật Đa, thị đại thần chú, thị đại minh chú, thị vô thượng chú, thị vô đẳng đẳng chú, năng trừ nhất thiết khổ, chân thật bất hư.
-
-Cố thuyết Bát Nhã Ba La Mật Đa chú, tức thuyết chú viết:
-
-Yết Đế Yết Đế, Ba La Yết Đế, Ba La Tăng Yết Đế, Bồ Đề Tát Bà Ha.`,
+Cố tri Bát Nhã Ba La Mật Đa, thị đại thần chú, thị đại minh chú, thị vô thượng chú, thị vô đẳng đẳng chú, năng trừ nhất thiết khổ, chân thật bất hư.`,
 translation:"Quán Tự Tại Bồ Tát khi thực hành sâu sắc trí tuệ Bát Nhã Ba La Mật Đa, soi thấy năm uẩn đều không có tự tính độc lập, nhờ đó vượt qua khổ ách.\n\nSắc không khác với Không, Không không khác với sắc; sắc chính là Không, Không chính là sắc. Thọ, tưởng, hành, thức cũng đều như vậy.\n\nCác pháp không có bản chất cố định: không sinh, không diệt, không nhơ, không sạch, không thêm, không bớt.\n\nDo không chấp thủ, tâm không bị chướng ngại, không sợ hãi, xa lìa điên đảo mộng tưởng và hướng đến Niết Bàn.\n\nĐây là phần diễn nghĩa khái quát; cách dịch đầy đủ có thể khác nhau giữa các dịch giả.",
 explain:"Năm uẩn là sắc, thọ, tưởng, hành và thức. Tính Không không có nghĩa là mọi thứ hoàn toàn không tồn tại. Tính Không chỉ ra rằng mọi sự vật đều do nhiều điều kiện nương nhau mà hình thành, không có một bản chất độc lập, bất biến.\n\nKhi hiểu duyên sinh, ta bớt xem cảm xúc, suy nghĩ, tài sản hay danh vọng là thứ cố định để bám víu. Đây là một cách tiếp cận giúp giảm chấp thủ và khổ đau.",
 practice:"Đọc kinh với tâm bình tĩnh, không vội vàng. Sau khi đọc, chọn một tình huống trong đời sống để quán chiếu: cảm xúc này do những điều kiện nào sinh ra? Nó có tồn tại mãi không? Hãy quan sát mà không vội phán xét.",
-source:"Bản phiên âm Hán Việt thông dụng của bản kinh ngắn thuộc hệ Bát Nhã. Khi sử dụng trong nghi thức tại chùa, nên đối chiếu ấn bản của truyền thống mình theo."
+source:"Bản phiên âm Hán Việt thông dụng của bản kinh ngắn thuộc hệ Bát Nhã. Chân ngôn Bát Nhã được tách thành một bài riêng trong thư viện."
 },
 prajnaMantra:{
 title:"Chú Bát Nhã",
 subtitle:"Prajñāpāramitā Mantra",
 kind:"Thần chú",
-intro:"Chú Bát Nhã là chân ngôn ở phần cuối Bát Nhã Tâm Kinh. Trang này tách riêng bài chú để người đọc có thể tìm hiểu, ghi nhớ và trì tụng độc lập với toàn văn kinh.",
+intro:"Chú Bát Nhã là chân ngôn thuộc phần cuối Bát Nhã Tâm Kinh. Trang này tách riêng bài chú để người đọc có thể tìm hiểu, ghi nhớ và trì tụng độc lập với toàn văn kinh.",
 original:`Nguyên văn Sanskrit:
 
 Gate Gate Pāragate Pārasaṃgate Bodhi Svāhā
@@ -329,19 +559,26 @@ Gate Gate Pāragate Pārasaṃgate Bodhi Svāhā
 Phiên âm Hán Việt:
 
 Yết Đế Yết Đế
+
 Ba La Yết Đế
+
 Ba La Tăng Yết Đế
+
 Bồ Đề Tát Bà Ha
 
 Phiên âm gần âm Sanskrit:
 
 Ga-tê Ga-tê
+
 Pa-ra-ga-tê
+
 Pa-ra-sam-ga-tê
+
 Bô-đhi Sva-ha`,
 translation:"Có thể diễn nghĩa khái quát: Đi qua, đi qua; đi đến bờ bên kia; hoàn toàn vượt qua bờ bên kia; giác ngộ, thành tựu. Đây là diễn nghĩa theo tinh thần của chân ngôn, không phải bản dịch từng âm tiết tuyệt đối.",
 explain:"Gate gợi nghĩa đi hoặc vượt qua; pāragate chỉ sự đi đến bờ bên kia; pārasamgate nhấn mạnh sự vượt qua trọn vẹn; bodhi là giác ngộ; svāhā là lời kết nguyện thành tựu. Cách phiên âm và giải thích có thể khác nhau giữa các truyền thống.",
-practice:"Có thể trì tụng chậm rãi, chú tâm vào âm thanh và ý nghĩa vượt qua mê lầm. Không cần ép bản thân tụng nhanh hoặc chạy theo số lượng. Điều quan trọng là nuôi dưỡng sự tỉnh thức và trí tuệ."
+practice:"Có thể trì tụng chậm rãi, chú tâm vào âm thanh và ý nghĩa vượt qua mê lầm. Không cần ép bản thân tụng nhanh hoặc chạy theo số lượng. Điều quan trọng là nuôi dưỡng sự tỉnh thức và trí tuệ.",
+source:"Chân ngôn thuộc truyền thống Bát Nhã. Phiên âm có thể khác nhau tùy ngôn ngữ và truyền thống tụng đọc."
 },
 daiBi:{
 title:"Chú Đại Bi",
@@ -351,85 +588,165 @@ intro:"Chú Đại Bi gắn với hạnh nguyện từ bi của Bồ Tát Quán 
 original:`TOÀN VĂN CHÚ ĐẠI BI – BẢN TỤNG HÁN VIỆT THÔNG DỤNG
 
 1. Nam mô hắc ra đát na đa ra dạ da.
+
 2. Nam mô a rị da, bà lô yết đế thước bát ra da.
+
 3. Bồ đề tát đỏa bà da, ma ha tát đỏa bà da.
+
 4. Ma ha ca lô ni ca da.
+
 5. Án.
+
 6. Tát bàn ra phạt duệ, số đát na đát tỏa.
+
 7. Nam mô tất kiết lật đỏa y mông a rị da.
+
 8. Bà lô kiết đế thất Phật ra lăng đà bà.
+
 9. Nam mô na ra cẩn trì.
+
 10. Hê rị ma ha bàn đa sa mế.
+
 11. Tát bà a tha đậu du bằng.
+
 12. A thệ dựng.
+
 13. Tát bà tát đa na ma bà tát đa na ma bà già.
+
 14. Ma phạt đạt đậu.
+
 15. Đát điệt tha.
+
 16. Án a bà lô hê.
+
 17. Lô ca đế.
+
 18. Ca ra đế.
+
 19. Di hê rị.
+
 20. Ma ha bồ đề tát đỏa.
+
 21. Tát bà tát bà.
+
 22. Ma ra ma ra.
+
 23. Ma hê ma hê rị đà dựng.
+
 24. Cu lô cu lô yết mông.
+
 25. Độ lô độ lô phạt xà da đế.
+
 26. Ma ha phạt xà da đế.
+
 27. Đà ra đà ra.
+
 28. Địa rị ni.
+
 29. Thất Phật ra da.
+
 30. Giá ra giá ra.
+
 31. Mạ mạ phạt ma ra.
+
 32. Mục đế lệ.
+
 33. Y hê y hê.
+
 34. Thất na thất na.
+
 35. A ra sâm Phật ra xá lợi.
+
 36. Phạt sa phạt sâm.
+
 37. Phật ra xá da.
+
 38. Hô lô hô lô ma ra.
+
 39. Hô lô hô lô hê rị.
+
 40. Ta ra ta ra.
+
 41. Tất rị tất rị.
+
 42. Tô rô tô rô.
+
 43. Bồ đề dạ bồ đề dạ.
+
 44. Bồ đà dạ bồ đà dạ.
+
 45. Di đế rị dạ.
+
 46. Na ra cẩn trì.
+
 47. Địa rị sắc ni na.
+
 48. Ba dạ ma na.
+
 49. Ta bà ha.
+
 50. Tất đà dạ.
+
 51. Ta bà ha.
+
 52. Ma ha tất đà dạ.
+
 53. Ta bà ha.
+
 54. Tất đà du nghệ.
+
 55. Thất bàn ra dạ.
+
 56. Ta bà ha.
+
 57. Na ra cẩn trì.
+
 58. Ta bà ha.
+
 59. Ma ra na ra.
+
 60. Ta bà ha.
+
 61. Tất ra tăng a mục khê da.
+
 62. Ta bà ha.
+
 63. Ta bà ma ha a tất đà dạ.
+
 64. Ta bà ha.
+
 65. Giả kiết ra a tất đà dạ.
+
 66. Ta bà ha.
+
 67. Ba đà ma yết tất đà dạ.
+
 68. Ta bà ha.
+
 69. Na ra cẩn trì bàn dà ra dạ.
+
 70. Ta bà ha.
+
 71. Ma bà lợi thắng yết ra dạ.
+
 72. Ta bà ha.
+
 73. Nam mô hắc ra đát na đa ra dạ da.
+
 74. Nam mô a rị da.
+
 75. Bà lô kiết đế.
+
 76. Thước bàn ra dạ.
+
 77. Ta bà ha.
+
 78. Án tất điện đô.
+
 79. Mạn đà ra.
+
 80. Bạt đà dạ.
+
 81. Ta bà ha.`,
 translation:"Chú Đại Bi là Đà La Ni, phần lớn âm tiết được phiên âm qua nhiều tầng ngôn ngữ và truyền thống. Vì vậy không nên tùy tiện gán nghĩa tiếng Việt riêng cho từng âm tiết. Nên tham khảo bản giải nghĩa của một truyền thống hoặc dịch giả có nguồn rõ ràng.",
 explain:"Tên gọi Đại Bi nhấn mạnh tâm từ bi rộng lớn. Tinh thần thực hành không chỉ nằm ở việc đọc âm chú mà còn ở việc giảm sân hận, tránh làm tổn hại, biết lắng nghe và giúp đỡ chúng sinh trong khả năng của mình.",
@@ -450,16 +767,26 @@ Phiên âm thường đọc:
 Sáu âm tiết:
 
 OM
+
 MA
+
 NI
+
 PAD
+
 ME
+
 HUM`,
 translation:"Chân ngôn thường được diễn giải gắn với viên ngọc và hoa sen, biểu trưng cho tâm giác ngộ và lòng từ bi. Ý nghĩa không chỉ nằm ở phép dịch từng từ mà còn ở truyền thống tu tập.",
 explain:"Sáu âm tiết thường được liên hệ với sự chuyển hóa phiền não và nuôi dưỡng phẩm chất thanh tịnh. Các truyền thống có những cách giải thích chi tiết khác nhau.",
-practice:"Trì tụng chậm rãi, kết hợp quán niệm lòng từ bi. Khi đọc, giữ tâm chân thành và thể hiện lòng thương qua hành động trong đời sống."
+practice:"Trì tụng chậm rãi, kết hợp quán niệm lòng từ bi. Khi đọc, giữ tâm chân thành và thể hiện lòng thương qua hành động trong đời sống.",
+source:"Chân ngôn thuộc truyền thống Phật giáo Tây Tạng. Phiên âm và cách giải thích có thể khác nhau giữa các dòng truyền thừa."
 }
 };
+
+/* =========================
+   GIÁO LÝ PHẬT GIÁO
+========================= */
 
 const teachings=[
 ["Tứ Diệu Đế","Khổ · Tập · Diệt · Đạo","Bốn sự thật về khổ đau, nguyên nhân của khổ, khả năng chấm dứt khổ và con đường thực hành."],
@@ -471,14 +798,17 @@ const teachings=[
 ["Lục Độ Ba La Mật","Sáu hạnh thực hành","Bố thí, trì giới, nhẫn nhục, tinh tấn, thiền định và trí tuệ."]
 ];
 
-/* CUỘC ĐỜI ĐỨC PHẬT */
+/* =========================
+   CUỘC ĐỜI ĐỨC PHẬT
+========================= */
+
 const buddhaLife=[
 {
 number:"CHẶNG 01",
 title:"Đản sinh tại vườn Lâm Tỳ Ni",
 image:"https://commons.wikimedia.org/wiki/Special:FilePath/Birth_of_Buddha_at_Lumbini.jpg",
-alt:"Tranh minh họa sự kiện Đức Phật đản sinh tại vườn Lâm Tỳ Ni",
-story:"Theo truyền thống Phật giáo, Thái tử Tất Đạt Đa Cồ Đàm (Siddhartha Gautama) sinh tại vườn Lâm Tỳ Ni, thuộc vùng đất nay nằm ở Nepal. Ngài là con của vua Tịnh Phạn và Hoàng hậu Ma Da, thuộc dòng họ Thích Ca. Sự kiện đản sinh được các truyền thống Phật giáo tưởng niệm trong ngày lễ Vesak hoặc lễ Phật Đản.",
+alt:"Tranh minh họa Đức Phật đản sinh",
+story:"Theo truyền thống Phật giáo, Thái tử Tất Đạt Đa Cồ Đàm (Siddhartha Gautama) sinh tại vườn Lâm Tỳ Ni, thuộc vùng đất nay nằm ở Nepal. Ngài là con của vua Tịnh Phạn và Hoàng hậu Ma Da, thuộc dòng họ Thích Ca. Sự kiện đản sinh được các truyền thống Phật giáo tưởng niệm trong ngày lễ Phật Đản.",
 caption:"Tranh minh họa sự kiện Đản sinh trong nghệ thuật Phật giáo.",
 source:"https://commons.wikimedia.org/wiki/File:Birth_of_Buddha_at_Lumbini.jpg"
 },
@@ -486,7 +816,7 @@ source:"https://commons.wikimedia.org/wiki/File:Birth_of_Buddha_at_Lumbini.jpg"
 number:"CHẶNG 02",
 title:"Tuổi trẻ và cuộc sống nơi hoàng cung",
 image:"https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Renunciation.jpg",
-alt:"Tranh nghệ thuật Phật giáo về Thái tử Tất Đạt Đa rời bỏ đời sống hoàng cung",
+alt:"Tranh nghệ thuật Phật giáo về Thái tử Tất Đạt Đa",
 story:"Thái tử lớn lên trong đời sống hoàng cung và được giáo dưỡng theo địa vị của một người kế thừa vương tộc. Theo các bản truyện truyền thống, khi tiếp xúc với cảnh già, bệnh, chết và hình ảnh một người xuất gia, ngài nhận ra rằng già nua, bệnh tật và cái chết là những thực tại không ai có thể tránh khỏi. Từ đó, câu hỏi về con đường giải thoát khổ đau ngày càng trở nên sâu sắc.",
 caption:"Hình minh họa theo chủ đề Đại xuất gia trong truyền thống Phật giáo.",
 source:"https://commons.wikimedia.org/wiki/File:The_Great_Renunciation.jpg"
@@ -513,7 +843,7 @@ source:"https://commons.wikimedia.org/wiki/File:Enlightenment_of_the_Buddha_unde
 number:"CHẶNG 05",
 title:"Chuyển Pháp luân tại vườn Lộc Uyển",
 image:"https://commons.wikimedia.org/wiki/Special:FilePath/Gautama_Buddha_first_sermon_in_Sarnath.jpg",
-alt:"Tranh minh họa Đức Phật thuyết bài pháp đầu tiên tại vườn Lộc Uyển",
+alt:"Tranh minh họa Đức Phật thuyết pháp tại vườn Lộc Uyển",
 story:"Sau khi giác ngộ, Đức Phật đến vườn Lộc Uyển tại Isipatana, nay thuộc Sarnath, để gặp lại năm người bạn đồng tu trước đây. Tại đây, Ngài thuyết bài pháp đầu tiên, thường được gọi là Chuyển Pháp luân. Giáo pháp Tứ Diệu Đế và con đường Trung đạo được trình bày, mở đầu cho sự hình thành Tăng đoàn trong truyền thống Phật giáo.",
 caption:"Tranh minh họa sự kiện Chuyển Pháp luân tại Sarnath.",
 source:"https://commons.wikimedia.org/wiki/File:Gautama_Buddha_first_sermon_in_Sarnath.jpg"
@@ -522,7 +852,7 @@ source:"https://commons.wikimedia.org/wiki/File:Gautama_Buddha_first_sermon_in_S
 number:"CHẶNG 06",
 title:"Hoằng pháp và giáo hóa chúng sinh",
 image:"https://commons.wikimedia.org/wiki/Special:FilePath/A_Golden_Statue_of_the_Buddha%2C_seated_in_a_meditative_posture%2C_with_a_Dharmachakra%2C_sarnath.jpg",
-alt:"Tượng Đức Phật với pháp luân, biểu tượng cho giáo pháp được truyền bá",
+alt:"Tượng Đức Phật với pháp luân",
 story:"Trong nhiều thập niên, Đức Phật đi qua nhiều vùng ở miền Bắc Ấn Độ cổ đại để giảng dạy cho mọi tầng lớp. Ngài hướng dẫn các đệ tử thực hành giới, định, tuệ; khuyến khích lòng từ bi, sự tỉnh thức và đời sống không gây hại. Tăng đoàn dần phát triển, gồm những người xuất gia và hàng cư sĩ tại gia cùng học hỏi, thực hành giáo pháp.",
 caption:"Tượng Đức Phật cùng pháp luân – biểu tượng của giáo pháp được lưu truyền.",
 source:"https://commons.wikimedia.org/wiki/File:A_Golden_Statue_of_the_Buddha,_seated_in_a_meditative_posture,_with_a_Dharmachakra,_sarnath.jpg"
@@ -538,32 +868,70 @@ source:"https://commons.wikimedia.org/wiki/File:Parinirvana_Buddha-painting.jpg"
 }
 ];
 
+/* =========================
+   ĐIỀU HƯỚNG
+========================= */
+
 function setActive(name){
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- const btn=[...document.querySelectorAll("nav button")].find(b=>b.textContent.trim()===name);
+ const btn=[...document.querySelectorAll("nav button")].find(b=>b.textContent.includes(name));
  if(btn)btn.classList.add("active");
 }
+
+/* =========================
+   TRANG CHỦ
+========================= */
 
 function home(){
  setActive("Trang chủ");
  app.innerHTML=`
  <section class="welcome">
-  <div class="eyebrow">CHÀO MỪNG BẠN ĐẾN VỚI THƯ VIỆN</div>
-  <h2>Phật Pháp – Thiền Tâm</h2>
-  <p class="muted">Đây là nơi tìm hiểu Phật giáo căn bản, cuộc đời Đức Phật, các giáo lý, kinh điển và phương pháp thực hành. Nội dung được trình bày rõ ràng, gần gũi, giúp người đọc có thể tìm hiểu Phật Pháp một cách dễ dàng.</p>
+  <div class="eyebrow">CHÀO MỪNG BẠN ĐẾN VỚI PHẬT PHÁP – THIỀN TÂM</div>
+  <h2>Học Phật từ những điều giản dị trong cuộc sống</h2>
+  <p>Phật pháp không xa rời đời sống hằng ngày. Học Phật là học cách hiểu mình, hiểu người, biết điều gì nên làm và điều gì nên tránh. Mỗi ngày sống chân thật hơn, biết thương người hơn và giảm bớt những điều chưa tốt nơi bản thân cũng là một bước trên con đường tu tập.</p>
+ </section>
+
+ <section class="home-hero">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gautama_Buddha_first_sermon_in_Sarnath.jpg" alt="Đức Phật thuyết pháp tại vườn Lộc Uyển">
+  <div class="home-hero-content">
+   <div class="eyebrow">CUỘC ĐỜI VÀ LỜI DẠY CỦA ĐỨC PHẬT</div>
+   <h2>Hành trình tìm ra con đường giác ngộ</h2>
+   <p class="muted">Từ một vị Thái tử rời bỏ cung vàng điện ngọc để tìm lời giải cho khổ đau, Đức Phật đã tìm ra con đường Trung đạo và dành cuộc đời mình để chỉ dạy cho chúng sinh.</p>
+   <button class="btn" onclick="showLife()">Tìm hiểu cuộc đời Đức Phật →</button>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="section-heading"><span>☸</span><h2>Các chuyên mục chính</h2></div>
+  <div class="grid">
+   <div class="tile">
+    <div class="symbol">☸</div>
+    <h3>Phật học</h3>
+    <p>Giáo lý căn bản, cuộc đời Đức Phật và những lời dạy thiết thực.</p>
+    <button class="btn" onclick="category('phat')">Khám phá →</button>
+   </div>
+   <div class="tile">
+    <div class="symbol">📖</div>
+    <h3>Kinh & Chú</h3>
+    <p>Kinh điển và thần chú, mỗi bài có một trang đọc riêng.</p>
+    <button class="btn" onclick="category('kinh')">Khám phá →</button>
+   </div>
+   <div class="tile">
+    <div class="symbol">🪷</div>
+    <h3>Thực hành</h3>
+    <p>Thiền tập, niệm Phật, sám hối và thực hành chánh niệm.</p>
+    <button class="btn" onclick="category('thuchanh')">Khám phá →</button>
+   </div>
+  </div>
  </section>
 
  <section class="section" id="cuoc-doi-duc-phat">
-  <div class="section-heading">
-   <span>☸</span>
-   <h2>Cuộc đời Đức Phật Thích Ca Mâu Ni</h2>
-  </div>
+  <div class="section-heading"><span>🪷</span><h2>Cuộc đời Đức Phật Thích Ca Mâu Ni</h2></div>
   <div class="life-intro">
    <div class="eyebrow">TỪ THÁI TỬ TẤT ĐẠT ĐA ĐẾN BẬC GIÁC NGỘ</div>
-   <p>Cuộc đời Đức Phật là hành trình từ khi đản sinh, trưởng thành, xuất gia, tu tập, giác ngộ cho đến những năm tháng hoằng pháp và nhập Niết-bàn. Qua những câu chuyện được lưu truyền trong kinh điển và truyền thống Phật giáo, người đọc có thể tìm hiểu thêm về cuộc đời của Đức Phật Thích Ca Mâu Ni.</p>
-   <p class="muted">Mục này trình bày các chặng đường chính trong cuộc đời Đức Phật.</p>
+   <p>Cuộc đời Đức Phật là hành trình từ khi đản sinh, trưởng thành, xuất gia, tu tập, giác ngộ cho đến những năm tháng hoằng pháp và nhập Niết-bàn. Tìm hiểu cuộc đời Ngài giúp chúng ta hiểu hơn về con đường tìm kiếm sự thật, vượt qua khổ đau và hướng đến đời sống tỉnh thức.</p>
+   <p class="muted">Dưới đây là những dấu mốc chính trong cuộc đời Đức Phật.</p>
   </div>
-
   <div class="life-list">
    ${buddhaLife.map(item=>`
     <article class="life-card">
@@ -572,114 +940,146 @@ function home(){
       <div class="life-number">${item.number}</div>
       <h3>${item.title}</h3>
       <p>${item.story}</p>
-      <div class="life-caption">
-       ${item.caption}
-       <br><a href="${item.source}" target="_blank" rel="noopener noreferrer">Xem nguồn hình ảnh</a>
+      <div class="life-caption">${item.caption}<br>
+       <a href="${item.source}" target="_blank" rel="noopener noreferrer">Xem nguồn hình ảnh</a>
       </div>
      </div>
     </article>
    `).join("")}
   </div>
-
   <div class="life-ending">
-   <h3>Những dấu mốc trong cuộc đời Đức Phật</h3>
-   <p>Các sự kiện đản sinh, xuất gia, thành đạo, chuyển Pháp luân, hoằng pháp và nhập Niết-bàn là những dấu mốc quan trọng trong lịch sử và truyền thống Phật giáo.</p>
+   <h3>Điều có thể học từ cuộc đời Đức Phật</h3>
+   <p>Đức Phật không dạy con người trốn tránh cuộc sống. Ngài chỉ ra con đường hiểu rõ khổ đau, nhận diện nguyên nhân của khổ đau và thực hành để chuyển hóa nó. Tinh thần ấy vẫn có ý nghĩa trong đời sống hôm nay.</p>
   </div>
-
   <div class="life-disclaimer">
-   <strong>Lưu ý:</strong> Hình ảnh trong mục này là tranh, tượng hoặc tác phẩm nghệ thuật minh họa các sự kiện theo truyền thống Phật giáo, không phải ảnh chụp lịch sử. Các chi tiết tiểu sử được trình bày theo những câu chuyện phổ biến trong truyền thống; một số dị bản có thể khác nhau giữa các nguồn kinh điển.
+   <strong>Lưu ý:</strong> Hình ảnh là tranh, tượng hoặc tác phẩm nghệ thuật minh họa, không phải ảnh chụp lịch sử. Các chi tiết tiểu sử được trình bày theo truyền thống Phật giáo; một số dị bản có thể khác nhau giữa các nguồn kinh điển.
   </div>
- </section>
-
- <input class="search" id="searchBox" placeholder="Tìm kinh, chú hoặc giáo lý..." oninput="searchSite(this.value)">
- <div id="searchResults"></div>
-
- <section class="section feature">
-  <div>
-   <div class="label">KINH ĐIỂN NỔI BẬT</div>
-   <h2>Bát Nhã Tâm Kinh</h2>
-   <p>Tìm hiểu một bản kinh tiêu biểu thuộc hệ thống kinh điển Bát Nhã.</p>
-   <button class="btn" onclick="openPage('prajna')">Đọc nội dung kinh</button>
-  </div>
-  <div class="quote">“Sắc bất dị không, không bất dị sắc.”</div>
  </section>
 
  <section class="section">
-  <div class="section-heading"><span>☸</span><h2>Khám phá nội dung</h2></div>
-  <p class="muted">Các chuyên mục giúp người đọc tìm hiểu những kiến thức Phật giáo căn bản.</p>
+  <div class="section-heading"><span>🪷</span><h2>Vì sao chúng ta cần tu tập?</h2></div>
+  <div class="feature-row">
+   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Buddha_statue_meditation.jpg" alt="Tượng Phật trong tư thế thiền định" loading="lazy">
+   <div><h3>Tu tập để hiểu chính mình</h3><p>Trong cuộc sống, đôi khi chúng ta buồn giận, lo lắng, ganh tị hoặc nói những lời khiến người khác tổn thương. Tu tập giúp ta nhận ra những trạng thái ấy và học cách ứng xử sáng suốt hơn.</p></div>
+  </div>
+  <div class="home-topic">
+   <h3>Tu tập để giảm khổ đau</h3>
+   <p>Con người thường đau khổ vì mất mát, thất vọng, mong cầu không được như ý hoặc quá bám víu vào những điều luôn thay đổi. Học Phật giúp ta hiểu vô thường, biết chấp nhận thực tại và từng bước giảm sự cố chấp.</p>
+  </div>
+  <div class="home-topic">
+   <h3>Tu tập để sống tốt với mọi người</h3>
+   <p>Tu không chỉ là ngồi thiền hay tụng kinh. Tu còn là không làm hại người khác, biết giữ lời nói, biết tôn trọng, biết chia sẻ và sống có trách nhiệm. Một người tu tập chân chính cần thể hiện điều mình học được qua cách sống hằng ngày.</p>
+  </div>
+  <div class="home-topic">
+   <h3>Tu tập để nuôi dưỡng trí tuệ và lòng từ bi</h3>
+   <p>Trí tuệ giúp ta nhìn nhận sự việc rõ ràng hơn, không vội tin theo cảm xúc hay thành kiến. Từ bi giúp ta biết quan tâm đến nỗi khổ của người khác. Hai điều này cần đi cùng nhau trong đời sống tu học.</p>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="section-heading"><span>🪷</span><h2>Tu tập giúp chúng ta điều gì?</h2></div>
   <div class="grid">
-   ${[
-    ["☸","Phật học căn bản","Tìm hiểu cuộc đời Đức Phật và giáo lý.","phat"],
-    ["📖","Kinh điển","Tìm hiểu các bài kinh Phật.","kinh"],
-    ["ॐ","Chú & Thần chú","Các bài chú được trình bày riêng biệt.","kinh"],
-    ["♧","Thực hành Phật pháp","Những phương pháp thực hành căn bản.","thuchanh"],
-    ["☯","Đạo học","Tìm hiểu một số tư tưởng Đạo gia.","dao"],
-    ["♡","Đời sống đạo đức","Từ bi, nhân quả, hiếu đạo và làm việc thiện.","thuchanh"]
-   ].map(x=>`<div class="tile"><div class="symbol">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><button class="btn secondary" onclick="category('${x[3]}')">Khám phá</button></div>`).join("")}
+   <div class="tile"><div class="symbol">♡</div><h3>Tâm bình tĩnh hơn</h3><p>Biết dừng lại, quan sát cảm xúc và không phản ứng vội vàng.</p></div>
+   <div class="tile"><div class="symbol">☸</div><h3>Sống có hiểu biết</h3><p>Biết suy xét nguyên nhân và hậu quả trước khi hành động.</p></div>
+   <div class="tile"><div class="symbol">🪷</div><h3>Biết thương người</h3><p>Giảm ích kỷ, biết cảm thông và giúp đỡ trong khả năng.</p></div>
+   <div class="tile"><div class="symbol">◎</div><h3>Ít bị cảm xúc chi phối</h3><p>Học cách nhận diện nóng giận, lo lắng và ham muốn.</p></div>
+   <div class="tile"><div class="symbol">❀</div><h3>Sống có kỷ luật</h3><p>Biết giữ giới, giữ lời hứa và có trách nhiệm với bản thân.</p></div>
+   <div class="tile"><div class="symbol">☼</div><h3>Hướng đến an lạc</h3><p>Từng bước xây dựng đời sống lành mạnh, tỉnh thức và thiện lành.</p></div>
+  </div>
+  <p class="note">Tu tập không có nghĩa là mọi khó khăn sẽ biến mất ngay lập tức. Đây là quá trình rèn luyện lâu dài, cần sự kiên nhẫn và thực hành đều đặn.</p>
+ </section>
+
+ <section class="section">
+  <div class="section-heading"><span>📿</span><h2>Người mới bắt đầu tu hành cần làm gì?</h2></div>
+  <p class="muted">Không cần bắt đầu bằng những nghi thức phức tạp. Người mới học Phật có thể đi từng bước nhỏ và thực hành trong đời sống.</p>
+  <div class="home-topic"><h3>1. Tìm hiểu lời Phật dạy</h3><p>Trước hết, hãy tìm hiểu những giáo lý căn bản như Tứ Diệu Đế, nhân quả, duyên khởi, vô thường và Bát Chánh Đạo. Hiểu đúng sẽ giúp việc thực hành có nền tảng.</p></div>
+  <div class="home-topic"><h3>2. Tập sống thiện lành</h3><p>Hạn chế làm tổn hại chúng sinh, không lấy những gì không thuộc về mình, sống chân thật và có trách nhiệm. Đây là những điều thiết thực để bắt đầu tu tập.</p></div>
+  <div class="home-topic"><h3>3. Tập quan sát tâm mình</h3><p>Mỗi ngày dành một ít thời gian ngồi yên, theo dõi hơi thở tự nhiên. Khi tâm suy nghĩ lan man, nhẹ nhàng nhận biết và trở về với hơi thở.</p></div>
+  <div class="home-topic"><h3>4. Thực hành từ bi trong đời sống</h3><p>Biết lắng nghe, không cố ý làm đau người khác, giúp đỡ người gặp khó khăn và tập tha thứ khi có thể. Từ bi cần đi cùng sự sáng suốt.</p></div>
+  <div class="home-topic"><h3>5. Kiên trì, không nóng vội</h3><p>Không nên chạy theo thành tích, số lần tụng niệm hay so sánh mình với người khác. Hãy quan sát xem bản thân có bớt nóng giận, bớt ích kỷ và sống có trách nhiệm hơn hay không.</p></div>
+  <div class="home-quote">“Tu tập không phải để trở thành một người khác, mà là học cách chuyển hóa những điều chưa tốt nơi chính mình.”</div>
+ </section>
+
+ <section class="section">
+  <div class="section-heading"><span>☸</span><h2>Những điều căn bản cần nhớ khi tu học</h2></div>
+  <ol class="start-list">
+   <li>Học hỏi giáo pháp từ nguồn đáng tin cậy, không vội tin những lời đồn hoặc lời hứa hẹn thần kỳ.</li>
+   <li>Không xem việc tụng kinh, trì chú là sự thay thế cho hành động thiện lành.</li>
+   <li>Không dùng Phật pháp để phán xét, coi thường hoặc áp đặt người khác.</li>
+   <li>Không cực đoan, không ép buộc bản thân và không bỏ bê trách nhiệm gia đình, công việc.</li>
+   <li>Biết kính trọng Tam Bảo, học hỏi và thực hành phù hợp với hoàn cảnh của mình.</li>
+  </ol>
+ </section>
+
+ <section class="section">
+  <div class="section-heading"><span>🪷</span><h2>Khám phá thư viện Phật pháp</h2></div>
+  <div class="grid">
+   <div class="tile"><div class="symbol">☸</div><h3>Phật học căn bản</h3><p>Tìm hiểu cuộc đời Đức Phật và những giáo lý nền tảng.</p><button class="btn secondary" onclick="category('phat')">Khám phá</button></div>
+   <div class="tile"><div class="symbol">📖</div><h3>Kinh & Chú</h3><p>Thư viện kinh và thần chú, mỗi bài có trang đọc riêng.</p><button class="btn secondary" onclick="category('kinh')">Vào thư viện</button></div>
+   <div class="tile"><div class="symbol">🪷</div><h3>Thực hành Phật pháp</h3><p>Thiền, chánh niệm, niệm Phật và các thực hành căn bản.</p><button class="btn secondary" onclick="category('thuchanh')">Tìm hiểu</button></div>
   </div>
  </section>
-
- <section class="section">
-  <div class="section-heading"><span>✿</span><h2>Giáo lý căn bản</h2></div>
-  ${teachings.slice(0,3).map(t=>`
-   <div class="card"><h3>${t[0]}</h3><p><strong>${t[1]}</strong></p><p>${t[2]}</p></div>
-  `).join("")}
-  <button class="btn secondary" onclick="category('phat')">Xem các giáo lý khác</button>
- </section>
-
- <section class="section">
-  <div class="section-heading"><span>📿</span><h2>Kinh & Chú</h2></div>
-  ${Object.keys(pages).map(id=>`
-   <div class="card"><div class="card-top">
-    <div class="card-icon">✿</div>
-    <div class="card-body"><h3>${pages[id].title}</h3>
-    <p>${pages[id].subtitle}</p>
-    <button class="btn secondary" onclick="openPage('${id}')">Mở trang đọc</button></div>
-   </div></div>
-  `).join("")}
- </section>`;
+ `;
+ window.scrollTo(0,0);
 }
+
+function showLife(){
+ home();
+ setTimeout(()=>document.getElementById("cuoc-doi-duc-phat")?.scrollIntoView({behavior:"smooth"}),100);
+}
+function contact(){
+ setActive("Liên hệ");
+ document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+}
+
+/* =========================
+   CHUYÊN MỤC
+========================= */
 
 function category(type){
  if(type==="kinh"){
   setActive("Kinh & Chú");
-  app.innerHTML=`<button class="back" onclick="home()">← Trang chủ</button>
-   <div class="eyebrow">THƯ VIỆN KINH ĐIỂN</div><h2>Kinh & Chú</h2>
-   <p class="muted">Mỗi bài kinh và mỗi bài chú có một trang riêng, không gộp chung.</p>
+  app.innerHTML=`
+   <button class="back" onclick="home()">← Trang chủ</button>
+   <div class="eyebrow">THƯ VIỆN KINH ĐIỂN</div>
+   <h2>Kinh & Chú</h2>
+   <p class="muted">Mỗi bài kinh và mỗi bài chú có một trang đọc riêng, không gộp chung.</p>
    ${Object.keys(pages).map(id=>`
     <div class="card"><div class="card-top"><div class="card-icon">📖</div>
      <div class="card-body"><div class="eyebrow">${pages[id].kind}</div>
       <h3>${pages[id].title}</h3><p>${pages[id].subtitle}</p>
       <button class="btn" onclick="openPage('${id}')">Đọc nội dung →</button>
      </div></div></div>`).join("")}
-   <div class="note">Thư viện sẽ tiếp tục được bổ sung. Các bài chưa có toàn văn xác thực sẽ không được trình bày như thể đã hoàn chỉnh.</div>`;
+   <div class="note">Các bài kinh và chú sẽ tiếp tục được bổ sung. Văn bản cần được đối chiếu với nguồn và ấn bản phù hợp trước khi sử dụng trong nghi thức.</div>`;
  }else if(type==="phat"){
   setActive("Phật học");
-  app.innerHTML=`<button class="back" onclick="home()">← Trang chủ</button>
-   <div class="eyebrow">KIẾN THỨC PHẬT GIÁO</div><h2>Phật học căn bản</h2>
+  app.innerHTML=`
+   <button class="back" onclick="home()">← Trang chủ</button>
+   <div class="eyebrow">KIẾN THỨC PHẬT GIÁO</div>
+   <h2>Phật học căn bản</h2>
    <p class="muted">Tìm hiểu những giáo lý nền tảng và kiến thức căn bản trong Phật giáo.</p>
-   <div class="card"><h3>Cuộc đời Đức Phật</h3><p>Tìm hiểu các dấu mốc quan trọng từ khi Đức Phật đản sinh, xuất gia, thành đạo, hoằng pháp cho đến khi nhập Niết-bàn.</p><button class="btn secondary" onclick="home();setTimeout(()=>document.getElementById('cuoc-doi-duc-phat').scrollIntoView(),100)">Xem cuộc đời Đức Phật</button></div>
+   <div class="card"><h3>Cuộc đời Đức Phật</h3><p>Tìm hiểu các dấu mốc quan trọng từ khi Đức Phật đản sinh, xuất gia, thành đạo, hoằng pháp cho đến khi nhập Niết-bàn.</p><button class="btn secondary" onclick="showLife()">Xem cuộc đời Đức Phật</button></div>
    ${teachings.map(t=>`<div class="card"><h3>${t[0]}</h3><p><strong>${t[1]}</strong></p><p>${t[2]}</p></div>`).join("")}`;
- }else if(type==="dao"){
-  setActive("Đạo học");
-  app.innerHTML=`<button class="back" onclick="home()">← Trang chủ</button>
-   <div class="eyebrow">TÌM HIỂU ĐẠO HỌC</div><h2>Đạo học</h2>
-   <div class="card"><h3>Đạo là gì?</h3><p>Đạo là một khái niệm trung tâm trong tư tưởng Đạo gia, được trình bày trong các tác phẩm như Đạo Đức Kinh.</p></div>
-   <div class="card"><h3>Đức</h3><p>Đức là khái niệm quan trọng trong Đạo Đức Kinh, nói đến phẩm chất và sự biểu hiện của Đạo trong đời sống.</p></div>
-   <div class="card"><h3>Vô vi</h3><p>Vô vi là tư tưởng hành động không gượng ép, không cưỡng cầu và không can thiệp trái với lẽ tự nhiên.</p></div>
-   <div class="card"><h3>Khiêm nhu</h3><p>Tư tưởng khiêm nhu nhắc con người tránh tự cao, biết nhường nhịn và không tranh hơn thua.</p></div>
-   <div class="card"><h3>Đạo Đức Kinh</h3><p>Tác phẩm kinh điển gắn với Lão Tử, trình bày các nội dung về Đạo, Đức và vô vi.</p></div>`;
  }else{
   setActive("Thực hành");
-  app.innerHTML=`<button class="back" onclick="home()">← Trang chủ</button>
-   <div class="eyebrow">THỰC HÀNH PHẬT PHÁP</div><h2>Thực hành căn bản</h2>
+  app.innerHTML=`
+   <button class="back" onclick="home()">← Trang chủ</button>
+   <div class="eyebrow">THỰC HÀNH PHẬT PHÁP</div>
+   <h2>Thực hành căn bản</h2>
    <div class="card"><h3>Thiền hơi thở</h3><p>Chọn tư thế ngồi vững vàng, thả lỏng thân thể. Nhận biết hơi thở vào và hơi thở ra tự nhiên. Khi tâm đi xa, nhẹ nhàng đưa sự chú ý trở về hơi thở.</p></div>
    <div class="card"><h3>Chánh niệm trong đời sống</h3><p>Khi ăn, biết mình đang ăn. Khi đi, biết mình đang đi. Khi nói, chú ý lời nói có chân thật và gây tổn thương hay không.</p></div>
    <div class="card"><h3>Nuôi dưỡng tâm từ</h3><p>Thực tập mong muốn mình và người khác được an lành. Tâm từ cần đi cùng sự sáng suốt và hành động không gây hại.</p></div>
    <div class="card"><h3>Giữ gìn Ngũ giới</h3><p>Không sát sinh, không trộm cắp, không tà hạnh, không nói dối và không sử dụng chất gây say nghiện làm mất chánh niệm.</p></div>
+   <div class="card"><h3>Niệm Phật</h3><p>Có thể niệm danh hiệu Đức Phật với tâm cung kính và chân thành. Khi niệm, chú ý từng câu niệm, không vội vàng chạy theo số lượng.</p></div>
+   <div class="card"><h3>Sám hối</h3><p>Nhìn nhận những điều sai trái mình đã làm, thành tâm ăn năn và quyết tâm sửa đổi. Sám hối cần đi cùng hành động khắc phục khi có thể.</p></div>
    <div class="card"><h3>Hồi hướng</h3><p>Sau khi làm việc thiện hoặc thực hành tu tập, khởi tâm mong điều lành ấy góp phần đem lại an vui cho mọi người và chúng sinh.</p></div>`;
  }
+ window.scrollTo(0,0);
 }
+
+/* =========================
+   TRANG ĐỌC RIÊNG TỪNG KINH / CHÚ
+========================= */
 
 function openPage(id){
  const p=pages[id];
@@ -720,6 +1120,10 @@ function changeFont(step){
  const current=parseFloat(getComputedStyle(el).fontSize);
  el.style.fontSize=Math.max(14,Math.min(24,current+step))+"px";
 }
+
+/* =========================
+   TÌM KIẾM
+========================= */
 
 function searchSite(value){
  const q=value.trim().toLowerCase();
