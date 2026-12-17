@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -151,6 +150,47 @@ p{margin:7px 0}
 .contents-list a{display:block;color:var(--red);text-decoration:none;padding:3px 0}
 .note{font-size:13px;color:var(--muted);background:#f8f4ec;padding:12px;border-radius:9px}
 .empty{padding:18px;text-align:center;color:var(--muted)}
+
+/* PHẦN BỔ SUNG: CÂU CHUYỆN CUỘC ĐỜI ĐỨC PHẬT */
+.life-intro{
+  background:#eee5d5;border:1px solid #dfcfb5;
+  border-radius:15px;padding:18px;margin-bottom:18px;
+}
+.life-list{display:grid;grid-template-columns:1fr;gap:16px}
+.life-card{
+  overflow:hidden;background:var(--paper);
+  border:1px solid var(--line);border-radius:15px;
+  box-shadow:var(--shadow);
+}
+.life-card img{
+  display:block;width:100%;height:220px;
+  object-fit:cover;background:#e8dfd1;
+}
+.life-card-content{padding:17px}
+.life-number{
+  color:var(--gold);font-size:12px;
+  font-weight:750;letter-spacing:1.2px;
+}
+.life-card h3{font-family:Georgia,serif;font-size:20px;margin:4px 0 8px}
+.life-card p{font-size:14px;color:var(--muted)}
+.life-caption{
+  display:block;font-size:12px;color:#887966;
+  margin-top:10px;padding-top:9px;
+  border-top:1px solid var(--line);
+}
+.life-caption a{color:var(--red);text-decoration:underline}
+.life-ending{
+  margin-top:18px;background:#eee5d5;
+  border-left:4px solid var(--gold);
+  border-radius:10px;padding:18px;
+}
+.life-ending h3{font-family:Georgia,serif}
+.life-disclaimer{
+  font-size:12px;color:var(--muted);
+  margin-top:13px;padding:12px;
+  background:#f8f4ec;border-radius:9px;
+}
+
 footer{
   background:#eee5d5;text-align:center;padding:25px 15px;
   color:#665647;border-top:1px solid var(--line);font-size:13px;
@@ -161,6 +201,8 @@ footer{
   .feature{grid-template-columns:1.4fr 1fr;align-items:center}
   .content-page{padding:30px}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .life-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .life-card img{height:230px}
 }
 @media(max-width:370px){
   .grid{grid-template-columns:1fr}
@@ -388,6 +430,73 @@ const teachings=[
 ["Lục Độ Ba La Mật","Sáu hạnh thực hành","Bố thí, trì giới, nhẫn nhục, tinh tấn, thiền định và trí tuệ."]
 ];
 
+/* PHẦN BỔ SUNG: NỘI DUNG CUỘC ĐỜI ĐỨC PHẬT */
+const buddhaLife=[
+{
+number:"CHẶNG 01",
+title:"Đản sinh tại vườn Lâm Tỳ Ni",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/Birth_of_Buddha_at_Lumbini.jpg",
+alt:"Tranh minh họa sự kiện Đức Phật đản sinh tại vườn Lâm Tỳ Ni",
+story:"Theo truyền thống Phật giáo, Thái tử Tất Đạt Đa Cồ Đàm (Siddhartha Gautama) sinh tại vườn Lâm Tỳ Ni, thuộc vùng đất nay nằm ở Nepal. Ngài là con của vua Tịnh Phạn và Hoàng hậu Ma Da, thuộc dòng họ Thích Ca. Sự kiện đản sinh được các truyền thống Phật giáo tưởng niệm trong ngày lễ Vesak hoặc lễ Phật Đản.",
+caption:"Tranh minh họa sự kiện Đản sinh trong nghệ thuật Phật giáo.",
+source:"https://commons.wikimedia.org/wiki/File:Birth_of_Buddha_at_Lumbini.jpg"
+},
+{
+number:"CHẶNG 02",
+title:"Tuổi trẻ và cuộc sống nơi hoàng cung",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Renunciation.jpg",
+alt:"Tranh nghệ thuật Phật giáo về Thái tử Tất Đạt Đa rời bỏ đời sống hoàng cung",
+story:"Thái tử lớn lên trong đời sống hoàng cung và được giáo dưỡng theo địa vị của một người kế thừa vương tộc. Theo các bản truyện truyền thống, khi tiếp xúc với cảnh già, bệnh, chết và hình ảnh một người xuất gia, ngài nhận ra rằng già nua, bệnh tật và cái chết là những thực tại không ai có thể tránh khỏi. Từ đó, câu hỏi về con đường giải thoát khổ đau ngày càng trở nên sâu sắc.",
+caption:"Hình minh họa theo chủ đề Đại xuất gia trong truyền thống Phật giáo.",
+source:"https://commons.wikimedia.org/wiki/File:The_Great_Renunciation.jpg"
+},
+{
+number:"CHẶNG 03",
+title:"Đại xuất gia và tìm kiếm con đường giải thoát",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/Gautama_Siddhartha_as_an_ascetic.JPG",
+alt:"Hình tượng Siddhartha Gautama trong thời kỳ tu khổ hạnh",
+story:"Khi nhận thấy đời sống hưởng thụ không thể đem lại lời giải tận gốc cho khổ đau, Thái tử quyết định rời cung điện, từ bỏ địa vị và đời sống thế tục để tìm đạo. Ngài học hỏi với các vị thầy đương thời, thực hành thiền định và trải qua thời kỳ tu khổ hạnh nghiêm khắc. Sau thời gian dài, ngài nhận ra ép xác cực đoan không đưa đến giác ngộ. Từ kinh nghiệm ấy, con đường Trung đạo dần được xác lập: không buông thả theo dục lạc, cũng không hành hạ thân thể.",
+caption:"Hình tượng tu sĩ khổ hạnh là hình ảnh nghệ thuật diễn tả giai đoạn tìm đạo.",
+source:"https://commons.wikimedia.org/wiki/Category:Practice_of_austerities"
+},
+{
+number:"CHẶNG 04",
+title:"Thành đạo dưới cội Bồ Đề",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/Enlightenment_of_the_Buddha_under_Bodhi_tree_-_Van_Linh_pagoda.jpg",
+alt:"Tranh minh họa Đức Phật thiền định dưới cội Bồ Đề",
+story:"Sau khi từ bỏ lối tu khổ hạnh cực đoan, Tất Đạt Đa thực hành thiền định với tâm kiên định. Theo truyền thống Phật giáo, ngài ngồi thiền dưới cội Bồ Đề tại Bồ Đề Đạo Tràng và chứng ngộ chân lý, trở thành Đức Phật – bậc Giác Ngộ. Giáo pháp về duyên khởi, con đường Trung đạo và sự chấm dứt khổ đau trở thành nền tảng cho lời dạy của Ngài.",
+caption:"Tranh minh họa sự kiện Thành đạo dưới cội Bồ Đề.",
+source:"https://commons.wikimedia.org/wiki/File:Enlightenment_of_the_Buddha_under_Bodhi_tree_-_Van_Linh_pagoda.jpg"
+},
+{
+number:"CHẶNG 05",
+title:"Chuyển Pháp luân tại vườn Lộc Uyển",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/Gautama_Buddha_first_sermon_in_Sarnath.jpg",
+alt:"Tranh minh họa Đức Phật thuyết bài pháp đầu tiên tại vườn Lộc Uyển",
+story:"Sau khi giác ngộ, Đức Phật đến vườn Lộc Uyển tại Isipatana, nay thuộc Sarnath, để gặp lại năm người bạn đồng tu trước đây. Tại đây, Ngài thuyết bài pháp đầu tiên, thường được gọi là Chuyển Pháp luân. Giáo pháp Tứ Diệu Đế và con đường Trung đạo được trình bày, mở đầu cho sự hình thành Tăng đoàn trong truyền thống Phật giáo.",
+caption:"Tranh minh họa sự kiện Chuyển Pháp luân tại Sarnath.",
+source:"https://commons.wikimedia.org/wiki/File:Gautama_Buddha_first_sermon_in_Sarnath.jpg"
+},
+{
+number:"CHẶNG 06",
+title:"Hoằng pháp và giáo hóa chúng sinh",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/A_Golden_Statue_of_the_Buddha%2C_seated_in_a_meditative_posture%2C_with_a_Dharmachakra%2C_sarnath.jpg",
+alt:"Tượng Đức Phật với pháp luân, biểu tượng cho giáo pháp được truyền bá",
+story:"Trong nhiều thập niên, Đức Phật đi qua nhiều vùng ở miền Bắc Ấn Độ cổ đại để giảng dạy cho mọi tầng lớp. Ngài hướng dẫn các đệ tử thực hành giới, định, tuệ; khuyến khích lòng từ bi, sự tỉnh thức và đời sống không gây hại. Tăng đoàn dần phát triển, gồm những người xuất gia và hàng cư sĩ tại gia cùng học hỏi, thực hành giáo pháp.",
+caption:"Tượng Đức Phật cùng pháp luân – biểu tượng của giáo pháp được lưu truyền.",
+source:"https://commons.wikimedia.org/wiki/File:A_Golden_Statue_of_the_Buddha,_seated_in_a_meditative_posture,_with_a_Dharmachakra,_sarnath.jpg"
+},
+{
+number:"CHẶNG 07",
+title:"Nhập Niết-bàn tại Câu Thi Na",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/Parinirvana_Buddha-painting.jpg",
+alt:"Tranh minh họa Đức Phật nhập Niết-bàn",
+story:"Theo kinh điển và truyền thống Phật giáo, Đức Phật nhập Niết-bàn tại Câu Thi Na (Kushinagar), sau một đời giáo hóa. Trước khi viên tịch, Ngài nhắc nhở các đệ tử tinh cần tu tập và tự mình thắp sáng con đường bằng sự thực hành chân chính. Hình ảnh Đức Phật nằm nghiêng trong tư thế nhập Niết-bàn trở thành một chủ đề quan trọng trong nghệ thuật Phật giáo.",
+caption:"Tranh minh họa chủ đề Đức Phật nhập Niết-bàn.",
+source:"https://commons.wikimedia.org/wiki/File:Parinirvana_Buddha-painting.jpg"
+}
+];
+
 function setActive(name){
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
  const btn=[...document.querySelectorAll("nav button")].find(b=>b.textContent.trim()===name);
@@ -401,6 +510,47 @@ function home(){
   <h2>Trở về với sự tỉnh thức</h2>
   <p class="muted">Phật Pháp – Thiền Tâm là nơi tìm hiểu giáo lý, kinh điển và phương pháp thực hành. Mỗi nội dung được trình bày rõ ràng để người đọc có thể học hỏi, suy ngẫm và ứng dụng vào đời sống.</p>
  </section>
+
+ <!-- PHẦN MỚI: CUỘC ĐỜI ĐỨC PHẬT TRÊN TRANG CHỦ -->
+ <section class="section" id="cuoc-doi-duc-phat">
+  <div class="section-heading">
+   <span>☸</span>
+   <h2>Cuộc đời Đức Phật Thích Ca Mâu Ni</h2>
+  </div>
+  <div class="life-intro">
+   <div class="eyebrow">TỪ THÁI TỬ TẤT ĐẠT ĐA ĐẾN BẬC GIÁC NGỘ</div>
+   <p>Cuộc đời Đức Phật là hành trình tìm kiếm chân lý, vượt qua khổ đau và chỉ bày con đường tỉnh thức. Qua những câu chuyện được lưu truyền trong kinh điển và truyền thống Phật giáo, chúng ta có thể tìm hiểu hành trình từ khi Ngài đản sinh, xuất gia, tu tập, giác ngộ cho đến những năm tháng hoằng hóa và nhập Niết-bàn.</p>
+   <p class="muted">Hãy lần lượt khám phá từng chặng đường để hiểu thêm về cuộc đời và giáo pháp của Đức Phật.</p>
+  </div>
+
+  <div class="life-list">
+   ${buddhaLife.map(item=>`
+    <article class="life-card">
+     <img src="${item.image}" alt="${item.alt}" loading="lazy">
+     <div class="life-card-content">
+      <div class="life-number">${item.number}</div>
+      <h3>${item.title}</h3>
+      <p>${item.story}</p>
+      <div class="life-caption">
+       ${item.caption}
+       <br><a href="${item.source}" target="_blank" rel="noopener noreferrer">Xem nguồn hình ảnh</a>
+      </div>
+     </div>
+    </article>
+   `).join("")}
+  </div>
+
+  <div class="life-ending">
+   <h3>Ý nghĩa từ cuộc đời Đức Phật</h3>
+   <p>Điều quan trọng khi tìm hiểu cuộc đời Đức Phật không chỉ là ghi nhớ những sự kiện, mà còn là chiêm nghiệm con đường Ngài đã chỉ dạy: nhận diện khổ đau, hiểu nguyên nhân của khổ đau, nuôi dưỡng từ bi, phát triển trí tuệ và thực hành con đường Trung đạo.</p>
+   <p>Giáo pháp ấy nhắc nhở mỗi người hãy bắt đầu chuyển hóa từ chính thân, lời nói và tâm ý của mình trong đời sống hằng ngày.</p>
+  </div>
+
+  <div class="life-disclaimer">
+   <strong>Lưu ý:</strong> Hình ảnh trong mục này là tranh, tượng hoặc tác phẩm nghệ thuật minh họa các sự kiện theo truyền thống Phật giáo, không phải ảnh chụp lịch sử. Các chi tiết tiểu sử được trình bày theo những câu chuyện phổ biến trong truyền thống; một số dị bản có thể khác nhau giữa các nguồn kinh điển.
+  </div>
+ </section>
+
  <input class="search" id="searchBox" placeholder="Tìm kinh, chú hoặc giáo lý..." oninput="searchSite(this.value)">
  <div id="searchResults"></div>
 
