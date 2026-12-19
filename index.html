@@ -416,6 +416,39 @@ p{margin:7px 0}
 }
 .start-list{padding-left:22px}
 .start-list li{padding:6px 0;color:var(--muted)}
+  /* TRANG ÂM NHẠC */
+
+.music-intro {
+  background: linear-gradient(135deg,#fff8e9,#f8e8ca);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  margin: 18px 0;
+  text-align: center;
+}
+
+.music-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 15px 0;
+  box-shadow: var(--shadow);
+}
+
+.music-card audio {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.music-card h3 {
+  margin-bottom: 5px;
+}
+
+.music-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
 footer{
   background:linear-gradient(135deg,#f8e6c7,#f4dfb8);
   text-align:center;
@@ -1373,6 +1406,72 @@ function renderNguGio() {
     </section>
   `;
 }
+
+  /* =========================
+   THƯ VIỆN ÂM NHẠC
+========================= */
+
+const musicList = [
+  {
+    title: "Tên bài hát thứ nhất",
+    singer: "Người thể hiện",
+    file: "music/bai-hat-1.mp3"
+  },
+
+  {
+    title: "Tên bài hát thứ hai",
+    singer: "Người thể hiện",
+    file: "music/bai-hat-2.mp3"
+  }
+];
+
+function musicPage() {
+  setActive("Âm nhạc");
+
+  app.innerHTML = `
+    <button class="back" onclick="home()">← Trang chủ</button>
+
+    <div class="eyebrow">THƯ VIỆN ÂM NHẠC</div>
+
+    <h2>Âm nhạc</h2>
+
+    <div class="music-intro">
+      <div style="font-size:42px">♫</div>
+
+      <h3>Góc âm nhạc và thư giãn</h3>
+
+      <p>
+        Nơi lưu giữ những bài hát, giai điệu nhẹ nhàng
+        và âm nhạc mang lại sự thư thái.
+      </p>
+    </div>
+
+    <div class="section-heading">
+      <span>♫</span>
+      <h2>Danh sách bài hát</h2>
+    </div>
+
+    ${musicList.map((song,index) => `
+      <div class="music-card">
+
+        <div class="eyebrow">BÀI HÁT ${index + 1}</div>
+
+        <h3>${song.title}</h3>
+
+        <p>${song.singer}</p>
+
+        <audio controls preload="none">
+          <source src="${song.file}" type="audio/mpeg">
+          Trình duyệt không hỗ trợ phát nhạc.
+        </audio>
+
+      </div>
+    `).join("")}
+
+  `;
+
+  window.scrollTo(0,0);
+}
   
 function category(type){
  if(type==="kinh"){
@@ -1408,8 +1507,7 @@ function category(type){
    <div class="card"><h3>Chánh niệm trong đời sống</h3><p>Khi ăn, biết mình đang ăn. Khi đi, biết mình đang đi. Khi nói, chú ý lời nói có chân thật và gây tổn thương hay không.</p></div>
    <div class="card"><h3>Nuôi dưỡng tâm từ</h3><p>Thực tập mong muốn mình và người khác được an lành. Tâm từ cần đi cùng sự sáng suốt và hành động không gây hại.</p></div>
    <div class="card"><h3>Giữ gìn Ngũ giới</h3><p>Không sát sinh, không trộm cắp, không tà hạnh, không nói dối và không sử dụng chất gây say nghiện làm mất chánh niệm.</p></div>
-   </div>
-   ${renderNguGioi()} 
+   ${renderNguGio()} 
    <div class="card"><h3>Niệm Phật</h3><p>Có thể niệm danh hiệu Đức Phật với tâm cung kính và chân thành. Khi niệm, chú ý từng câu niệm, không vội vàng chạy theo số lượng.</p></div>
    <div class="card"><h3>Sám hối</h3><p>Nhìn nhận những điều sai trái mình đã làm, thành tâm ăn năn và quyết tâm sửa đổi. Sám hối cần đi cùng hành động khắc phục khi có thể.</p></div>
    <div class="card"><h3>Hồi hướng</h3><p>Sau khi làm việc thiện hoặc thực hành tu tập, khởi tâm mong điều lành ấy góp phần đem lại an vui cho mọi người và chúng sinh.</p></div>`;
